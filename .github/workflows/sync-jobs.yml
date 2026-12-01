@@ -2,8 +2,8 @@ name: Sync jobs to Webflow
 
 on:
   schedule:
-    # Every 6 hours
-    - cron: "0 */6 * * *"
+    # Once a day at 04:00 UTC
+    - cron: "0 4 * * *"
   workflow_dispatch: {}
 
 jobs:

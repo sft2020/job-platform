@@ -5,9 +5,19 @@ companies and syncs them into a Webflow CMS Collection, so they show up on
 [www.startupsfortomorrow.de](https://www.startupsfortomorrow.de) as a normal
 Webflow Collection List — no custom JS widget needed on the page itself.
 
+## Status / next steps
+
+- [x] Identify data sources for all 9 Inner Circle companies (Personio, Recruitee, manual)
+- [x] Sync script + GitHub Actions workflow (runs daily)
+- [x] Design prototype validated against the real site's look ([`webflow-preview/`](webflow-preview))
+- [ ] Create the `Jobs` Collection in Webflow with the fields below
+- [ ] Add `WEBFLOW_API_TOKEN` / `WEBFLOW_JOBS_COLLECTION_ID` as repo secrets
+- [ ] Build the Collection List + page design in Webflow Designer, based on `webflow-preview/`
+- [ ] Trigger the workflow once manually to confirm the first sync works end to end
+
 ## How it works
 
-Every 6 hours (and on demand), a GitHub Actions workflow runs `npm run sync`,
+Once a day (and on demand), a GitHub Actions workflow runs `npm run sync`,
 which:
 
 1. Reads [`config/companies.json`](config/companies.json) for the list of
@@ -78,7 +88,7 @@ secret:
 
 ### 5. Run it
 
-The workflow runs automatically every 6 hours. To trigger it immediately:
+The workflow runs automatically once a day (04:00 UTC). To trigger it immediately:
 Actions tab → "Sync jobs to Webflow" → Run workflow.
 
 ## Local development
