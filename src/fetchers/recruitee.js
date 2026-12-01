@@ -19,6 +19,7 @@ export async function fetchRecruiteeJobs(company) {
     location: o.location || o.city || "",
     department: o.department ?? "",
     employmentType: o.employment_type_code ?? "",
+    workMode: o.remote ? "Remote" : o.hybrid ? "Hybrid" : "",
     description: o.description ?? "",
     applyUrl: o.careers_apply_url || o.careers_url,
     source: "recruitee",

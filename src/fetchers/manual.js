@@ -21,6 +21,7 @@ export async function fetchManualJobs(company) {
     location: j.location ?? "",
     department: j.department ?? "",
     employmentType: j.employmentType ?? "",
+    workMode: j.workMode ?? "",
     description: j.description ?? "",
     applyUrl: j.applyUrl ?? "",
     source: "manual",

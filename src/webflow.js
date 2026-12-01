@@ -84,6 +84,7 @@ export function jobToFieldData(job) {
     location: job.location,
     department: job.department,
     "employment-type": job.employmentType,
+    "work-mode": job.workMode,
     "apply-url": job.applyUrl,
     source: job.source,
     "external-id": job.externalId,

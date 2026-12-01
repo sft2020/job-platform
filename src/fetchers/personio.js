@@ -55,6 +55,7 @@ export async function fetchPersonioJobs(company) {
       location: p.office ?? "",
       department: p.department ?? "",
       employmentType: p.employmentType ?? p.schedule ?? "",
+      workMode: "",
       description: descriptionsToHtml(p.jobDescriptions),
       applyUrl: jobUrl(company.feedUrl, p.id),
       source: "personio",

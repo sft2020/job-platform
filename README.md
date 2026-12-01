@@ -49,6 +49,7 @@ manually in the field's advanced settings.
 | Location         | `location`        | Plain text  |
 | Department       | `department`      | Plain text  |
 | Employment Type  | `employment-type` | Plain text  |
+| Work Mode        | `work-mode`       | Plain text  |
 | Apply URL        | `apply-url`       | Link        |
 | Source           | `source`          | Plain text  |
 | External ID      | `external-id`     | Plain text  |
