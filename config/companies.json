@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "happybrush",
+    "name": "happybrush",
+    "type": "personio",
+    "feedUrl": "https://happybrush.jobs.personio.de/xml"
+  },
+  {
+    "slug": "junglueck",
+    "name": "Jung&Glück",
+    "type": "personio",
+    "feedUrl": "https://junglueck.jobs.personio.de/xml"
+  },
+  {
+    "slug": "vetain",
+    "name": "Vetain",
+    "type": "personio",
+    "feedUrl": "https://vetain.jobs.personio.com/xml"
+  },
+  {
+    "slug": "got-bag",
+    "name": "got bag",
+    "type": "personio",
+    "feedUrl": "https://got-bag-gmbh.jobs.personio.de/xml"
+  },
+  {
+    "slug": "the-female-company",
+    "name": "The Female Company",
+    "type": "personio",
+    "feedUrl": "https://thefemalecompany.jobs.personio.de/xml"
+  },
+  {
+    "slug": "everdrop",
+    "name": "everdrop",
+    "type": "recruitee",
+    "feedUrl": "https://everdrop.recruitee.com/api/offers/"
+  },
+  {
+    "slug": "djoon",
+    "name": "djoon",
+    "type": "manual"
+  },
+  {
+    "slug": "wiwin",
+    "name": "WIWIN",
+    "type": "manual"
+  },
+  {
+    "slug": "vidar",
+    "name": "VIDAR",
+    "type": "manual"
+  }
+]

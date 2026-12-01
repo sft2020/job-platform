@@ -1,0 +1,34 @@
+{
+  "_comment": "Hand-maintained job lists for Inner Circle companies with no public job-feed API (djoon, wiwin, vidar currently list openings only as plain text on their own career pages). Edit this file whenever one of these companies opens or closes a role; the sync picks it up on the next run. Each job needs at least a 'title'; an empty array means no open roles. 'id' must stay stable for a given role so the sync can tell an edit apart from a new posting - change it only when the role itself is a genuinely new posting.",
+  "djoon": [
+    {
+      "id": "lagermitarbeiter-kommissionierer",
+      "title": "Lagermitarbeiter/Kommissionierer (m/w/d)",
+      "location": "München",
+      "employmentType": "Vollzeit",
+      "applyUrl": "https://djoon.de/pages/karriere"
+    },
+    {
+      "id": "marketing-praktikum-werkstudent",
+      "title": "Marketing Praktikum oder Werkstudent:in (Influencer, Social Media, Content)",
+      "location": "München",
+      "employmentType": "Praktikum / Werkstudent",
+      "applyUrl": "https://djoon.de/pages/karriere"
+    },
+    {
+      "id": "fachkraft-lebensmittelherstellung",
+      "title": "Fachkraft Lebensmittelherstellung / Konditor:in / Bäcker:in / Süßwarentechnolog:in (m/w/d)",
+      "location": "München",
+      "employmentType": "Vollzeit",
+      "applyUrl": "https://djoon.de/pages/karriere"
+    },
+    {
+      "id": "bachelor-masterarbeit",
+      "title": "Bachelor- und Masterarbeiten (m/w/d)",
+      "location": "München",
+      "applyUrl": "https://djoon.de/pages/karriere"
+    }
+  ],
+  "wiwin": [],
+  "vidar": []
+}

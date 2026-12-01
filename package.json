@@ -1,0 +1,16 @@
+{
+  "name": "sft-job-platform-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Syncs job postings from Startups for Tomorrow Inner Circle member companies into a Webflow CMS collection.",
+  "scripts": {
+    "sync": "node scripts/sync.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
