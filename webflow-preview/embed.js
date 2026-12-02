@@ -213,9 +213,14 @@
     return EMPLOYMENT_LABELS[(code || "").toLowerCase()] || code || "Sonstige";
   }
 
+  const DEPARTMENT_ABBREVIATIONS = {
+    "People, Culture & Workplace Management": "People & Culture",
+  };
+
   function departmentLabel(department) {
     const trimmed = (department || "").trim();
-    return trimmed || "Sonstige";
+    if (!trimmed) return "Sonstige";
+    return DEPARTMENT_ABBREVIATIONS[trimmed] || trimmed;
   }
 
   // A job can match several location facets at once (e.g. a hybrid role based in
@@ -317,7 +322,7 @@
           <h3>${job.title}</h3>
           <div class="tagrow">
             ${jobLocationFacets(job).filter((f) => f !== "Unbekannt").map((f) => `<span class="tag">${f}</span>`).join("")}
-            ${job.department ? `<span class="tag">${job.department}</span>` : ""}
+            ${job.department ? `<span class="tag">${departmentLabel(job.department)}</span>` : ""}
             <span class="tag is-type">${employmentLabel(job.employmentType)}</span>
           </div>
           <div class="card-foot">
