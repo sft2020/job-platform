@@ -3,24 +3,28 @@
     "slug": "adventsome",
     "name": "Adventsome",
     "homepage": "adventsome.de",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
     "slug": "critical-friends",
     "name": "Critical Friends",
     "homepage": "critical-friends.org",
+    "industry": "Beratung & Impact",
     "type": "manual"
   },
   {
     "slug": "djoon",
     "name": "djoon",
     "homepage": "djoon.de",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
     "slug": "everdrop",
     "name": "everdrop",
     "homepage": "everdrop.de",
+    "industry": "Haushalt & Nachhaltigkeit",
     "type": "recruitee",
     "feedUrl": "https://everdrop.recruitee.com/api/offers/"
   },
@@ -28,18 +32,21 @@
     "slug": "fairster",
     "name": "Fairster",
     "homepage": "fairster.de",
+    "industry": "Energie & Nachhaltigkeit",
     "type": "manual"
   },
   {
     "slug": "fit-froehlich",
     "name": "fit & fröhlich",
     "homepage": "fitundfroehlich.de",
+    "industry": "Gesundheit & Fitness",
     "type": "manual"
   },
   {
     "slug": "founders-bay",
     "name": "Founders Bay",
     "homepage": "founders-bay.io",
+    "industry": "Beratung & Impact",
     "type": "join",
     "feedUrl": "https://join.com/companies/founders-bay"
   },
@@ -47,6 +54,7 @@
     "slug": "got-bag",
     "name": "got bag",
     "homepage": "got-bag.com",
+    "industry": "Mode & Accessoires",
     "type": "personio",
     "feedUrl": "https://got-bag-gmbh.jobs.personio.de/xml"
   },
@@ -54,6 +62,7 @@
     "slug": "happybrush",
     "name": "happybrush",
     "homepage": "happybrush.de",
+    "industry": "Kosmetik & Pflege",
     "type": "personio",
     "feedUrl": "https://happybrush.jobs.personio.de/xml"
   },
@@ -61,6 +70,7 @@
     "slug": "junglueck",
     "name": "Junglück",
     "homepage": "junglueck.de",
+    "industry": "Kosmetik & Pflege",
     "type": "personio",
     "feedUrl": "https://junglueck.jobs.personio.de/xml"
   },
@@ -68,42 +78,49 @@
     "slug": "leichter-leben",
     "name": "Leichter leben",
     "homepage": "leichter-leben.help",
+    "industry": "Gesundheit & Fitness",
     "type": "manual"
   },
   {
     "slug": "loewenzahn-organics",
     "name": "Löwenzahn Organics",
     "homepage": "loewenzahnorganics.com",
+    "industry": "Gesundheit & Fitness",
     "type": "manual"
   },
   {
     "slug": "msm-tax",
     "name": "MSM Tax",
     "homepage": "msm.tax",
+    "industry": "Beratung & Impact",
     "type": "manual"
   },
   {
     "slug": "oyess",
     "name": "OYESS",
     "homepage": "oyess.de",
+    "industry": "Kosmetik & Pflege",
     "type": "manual"
   },
   {
     "slug": "pack-satt",
     "name": "pack&satt",
     "homepage": "packundsatt.de",
+    "industry": "Haushalt & Nachhaltigkeit",
     "type": "manual"
   },
   {
     "slug": "panelretter",
     "name": "Panelretter",
     "homepage": "panelretter.de",
+    "industry": "Energie & Nachhaltigkeit",
     "type": "manual"
   },
   {
     "slug": "project-bay",
     "name": "Project Bay",
     "homepage": "project-bay.de",
+    "industry": "Beratung & Impact",
     "type": "join",
     "feedUrl": "https://join.com/companies/projectbay"
   },
@@ -111,30 +128,35 @@
     "slug": "saendorn",
     "name": "saendorn",
     "homepage": "saendorn.de",
+    "industry": "Mode & Accessoires",
     "type": "manual"
   },
   {
     "slug": "schokoschatz",
     "name": "SchokoSchatz",
     "homepage": "schokoschatz.com",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
     "slug": "soapi",
     "name": "Soapi",
     "homepage": "thesoapi.com",
+    "industry": "Haushalt & Nachhaltigkeit",
     "type": "manual"
   },
   {
     "slug": "startnext",
     "name": "Startnext",
     "homepage": "startnext.com",
+    "industry": "Finance & Investment",
     "type": "manual"
   },
   {
     "slug": "the-female-company",
     "name": "The Female Company",
     "homepage": "thefemalecompany.com",
+    "industry": "Kosmetik & Pflege",
     "type": "personio",
     "feedUrl": "https://thefemalecompany.jobs.personio.de/xml"
   },
@@ -142,6 +164,7 @@
     "slug": "vetain",
     "name": "Vetain",
     "homepage": "vetain.de",
+    "industry": "Gesundheit & Fitness",
     "type": "personio",
     "feedUrl": "https://vetain.jobs.personio.com/xml"
   },
@@ -149,12 +172,14 @@
     "slug": "vidar",
     "name": "VIDAR",
     "homepage": "vidar-sport.de",
+    "industry": "Mode & Accessoires",
     "type": "manual"
   },
   {
     "slug": "wiwin",
     "name": "WIWIN",
     "homepage": "wiwin.de",
+    "industry": "Finance & Investment",
     "type": "manual"
   }
 ]

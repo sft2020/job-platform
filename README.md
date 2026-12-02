@@ -180,10 +180,17 @@ the auto-detection got wrong:
 
 Every `config/companies.json` entry needs a `slug`, a `name`, a `homepage`
 (bare domain, no `https://`/`www.` - this is what the roster check matches
-on), and a `type`. Nothing needs to be touched in
-`webflow-preview/embed-core.js` or anywhere else - the company list the
-embed shows (Startup filter, overview) is generated from
-`config/companies.json` into `jobs.json`'s `roster` field by every sync run.
+on), a `type`, and an `industry` (free text, used for the Branche filter -
+pick one of the existing values where it fits, e.g. "Kosmetik & Pflege",
+"Gesundheit & Fitness", "Mode & Accessoires", "Food & Genuss", "Haushalt &
+Nachhaltigkeit", "Energie & Nachhaltigkeit", "Finance & Investment",
+"Beratung & Impact", rather than inventing a near-duplicate; a company the
+roster check adds automatically has no `industry` set, falls back to
+"Sonstige" in the embed, and is worth assigning a real one by hand).
+Nothing needs to be touched in `webflow-preview/embed-core.js` or anywhere
+else - the company list the embed shows (Startup/Branche filters,
+overview) is generated from `config/companies.json` into `jobs.json`'s
+`roster` field by every sync run.
 
 ## Known limitations
 
@@ -193,6 +200,10 @@ embed shows (Startup filter, overview) is generated from
   roster check with an empty list (it found no feed, not necessarily that
   there are no open roles) - worth a look by hand occasionally to see if
   any of them actually have roles worth listing.
+- The roster check doesn't set an `industry` on a newly added company
+  (there's no reliable way to auto-classify that) - it falls back to
+  "Sonstige" in the Branche filter until someone assigns a real one in
+  `config/companies.json` by hand.
 - The roster check's feed auto-detection only looks at static HTML (the
   homepage and a few common career-page paths), so an ATS embedded via
   client-side JavaScript (as several companies' Personio/Recruitee widgets

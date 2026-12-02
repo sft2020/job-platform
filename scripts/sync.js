@@ -47,7 +47,7 @@ async function main() {
   // overview list stay in sync with config/companies.json automatically -
   // nothing to edit in webflow-preview/embed-core.js when a company is added
   // or removed (see scripts/check-roster.js).
-  const roster = companies.map((c) => ({ slug: c.slug, name: c.name }));
+  const roster = companies.map((c) => ({ slug: c.slug, name: c.name, industry: c.industry ?? "" }));
 
   await mkdir(fileURLToPath(new URL("../data/public", import.meta.url)), { recursive: true });
   await writeFile(

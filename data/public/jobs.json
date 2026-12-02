@@ -1,105 +1,130 @@
 {
-  "generatedAt": "2026-12-02T22:04:01.862Z",
+  "generatedAt": "2026-12-02T22:07:08.019Z",
   "roster": [
     {
       "slug": "adventsome",
-      "name": "Adventsome"
+      "name": "Adventsome",
+      "industry": "Food & Genuss"
     },
     {
       "slug": "critical-friends",
-      "name": "Critical Friends"
+      "name": "Critical Friends",
+      "industry": "Beratung & Impact"
     },
     {
       "slug": "djoon",
-      "name": "djoon"
+      "name": "djoon",
+      "industry": "Food & Genuss"
     },
     {
       "slug": "everdrop",
-      "name": "everdrop"
+      "name": "everdrop",
+      "industry": "Haushalt & Nachhaltigkeit"
     },
     {
       "slug": "fairster",
-      "name": "Fairster"
+      "name": "Fairster",
+      "industry": "Energie & Nachhaltigkeit"
     },
     {
       "slug": "fit-froehlich",
-      "name": "fit & fröhlich"
+      "name": "fit & fröhlich",
+      "industry": "Gesundheit & Fitness"
     },
     {
       "slug": "founders-bay",
-      "name": "Founders Bay"
+      "name": "Founders Bay",
+      "industry": "Beratung & Impact"
     },
     {
       "slug": "got-bag",
-      "name": "got bag"
+      "name": "got bag",
+      "industry": "Mode & Accessoires"
     },
     {
       "slug": "happybrush",
-      "name": "happybrush"
+      "name": "happybrush",
+      "industry": "Kosmetik & Pflege"
     },
     {
       "slug": "junglueck",
-      "name": "Junglück"
+      "name": "Junglück",
+      "industry": "Kosmetik & Pflege"
     },
     {
       "slug": "leichter-leben",
-      "name": "Leichter leben"
+      "name": "Leichter leben",
+      "industry": "Gesundheit & Fitness"
     },
     {
       "slug": "loewenzahn-organics",
-      "name": "Löwenzahn Organics"
+      "name": "Löwenzahn Organics",
+      "industry": "Gesundheit & Fitness"
     },
     {
       "slug": "msm-tax",
-      "name": "MSM Tax"
+      "name": "MSM Tax",
+      "industry": "Beratung & Impact"
     },
     {
       "slug": "oyess",
-      "name": "OYESS"
+      "name": "OYESS",
+      "industry": "Kosmetik & Pflege"
     },
     {
       "slug": "pack-satt",
-      "name": "pack&satt"
+      "name": "pack&satt",
+      "industry": "Haushalt & Nachhaltigkeit"
     },
     {
       "slug": "panelretter",
-      "name": "Panelretter"
+      "name": "Panelretter",
+      "industry": "Energie & Nachhaltigkeit"
     },
     {
       "slug": "project-bay",
-      "name": "Project Bay"
+      "name": "Project Bay",
+      "industry": "Beratung & Impact"
     },
     {
       "slug": "saendorn",
-      "name": "saendorn"
+      "name": "saendorn",
+      "industry": "Mode & Accessoires"
     },
     {
       "slug": "schokoschatz",
-      "name": "SchokoSchatz"
+      "name": "SchokoSchatz",
+      "industry": "Food & Genuss"
     },
     {
       "slug": "soapi",
-      "name": "Soapi"
+      "name": "Soapi",
+      "industry": "Haushalt & Nachhaltigkeit"
     },
     {
       "slug": "startnext",
-      "name": "Startnext"
+      "name": "Startnext",
+      "industry": "Finance & Investment"
     },
     {
       "slug": "the-female-company",
-      "name": "The Female Company"
+      "name": "The Female Company",
+      "industry": "Kosmetik & Pflege"
     },
     {
       "slug": "vetain",
-      "name": "Vetain"
+      "name": "Vetain",
+      "industry": "Gesundheit & Fitness"
     },
     {
       "slug": "vidar",
-      "name": "VIDAR"
+      "name": "VIDAR",
+      "industry": "Mode & Accessoires"
     },
     {
       "slug": "wiwin",
-      "name": "WIWIN"
+      "name": "WIWIN",
+      "industry": "Finance & Investment"
     }
   ],
   "jobs": [
