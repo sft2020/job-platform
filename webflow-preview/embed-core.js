@@ -84,7 +84,13 @@
     .sft-jobs .card.is-dark { --card-bg: var(--green-dark); color: var(--mint); }
     .sft-jobs .card.is-dark .company { color: var(--mint); opacity: 0.85; }
     .sft-jobs .card.is-dark .detail-toggle { color: var(--mint); }
-    .sft-jobs .card.is-dark .description { color: var(--mint); border-top-color: var(--mint); }
+    .sft-jobs .card.is-dark .description { color: var(--mint); }
+    /* With the description open, the card's own bottom edge merges into the overlay
+       below it (no border, no rounded corners there) so the two read as one seamless
+       frame instead of two stacked boxes with a visible seam. */
+    .sft-jobs .card:has(.description:not([hidden])) {
+      border-bottom: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+    }
     .sft-jobs .card.is-dark a.apply { background: var(--mint); color: #000; border-color: var(--mint); }
     .sft-jobs .card .company {
       text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.75rem; font-weight: 600; color: var(--ink);
@@ -121,7 +127,7 @@
        long description never forces every card in the same grid row to stretch to match. */
     .sft-jobs .description:not([hidden]) {
       position: absolute; top: 100%; left: -2px; right: -2px; z-index: 5;
-      background: var(--card-bg, var(--surface)); border: 2px solid var(--border); border-top: 1px solid var(--border);
+      background: var(--card-bg, var(--surface)); border: 2px solid var(--border); border-top: none;
       border-radius: 0 0 1.5rem 1.5rem; padding: 0.9rem 1.4rem 1.3rem;
       max-height: min(32rem, 70vh); overflow-y: auto; box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
     }
@@ -183,7 +189,7 @@
 
           <footer class="sft-foot">
             <p>
-              Alle offenen Stellen unserer Inner-Circle-Mitgliedsunternehmen, automatisch t&auml;glich aktualisiert.
+              Alle offenen Stellen unserer Mitgliedsunternehmen, automatisch t&auml;glich aktualisiert.
             </p>
             <p class="disclaimer">
               Wir übernehmen keine Haftung für die hier angezeigten Stellen &ndash; weder auf (rechtliche) Korrektheit
@@ -301,7 +307,7 @@
         byDepartment.set(department, (byDepartment.get(department) || 0) + 1);
       }
 
-      renderChipGroup("sft-company-filters", "company", "Alle", ROSTER.map((c) => [c.slug, c.name, byCompany.get(c.slug) || 0]));
+      renderChipGroup("sft-company-filters", "company", "Alle", ROSTER.filter((c) => byCompany.has(c.slug)).map((c) => [c.slug, c.name, byCompany.get(c.slug)]));
       renderChipGroup("sft-industry-filters", "industry", "Alle", [...byIndustry.entries()].sort((a, b) => b[1] - a[1]).map(([industry, n]) => [industry, industry, n]));
       renderChipGroup("sft-location-filters", "location", "Alle", [...byLocation.entries()].sort((a, b) => b[1] - a[1]).map(([loc, n]) => [loc, loc, n]));
       renderChipGroup("sft-type-filters", "type", "Alle", [...byType.entries()].sort((a, b) => b[1] - a[1]).map(([type, n]) => [type, type, n]));
