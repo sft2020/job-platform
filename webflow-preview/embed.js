@@ -63,7 +63,10 @@
     .sft-jobs .chip[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #000; font-weight: 600; }
     .sft-jobs .chip .n { opacity: 0.65; margin-left: 0.35rem; font-variant-numeric: tabular-nums; }
 
-    .sft-jobs .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .sft-jobs .results {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;
+      align-items: start;
+    }
 
     .sft-jobs .card {
       background: var(--surface); border: 2px solid var(--border); border-radius: 1.5rem;
