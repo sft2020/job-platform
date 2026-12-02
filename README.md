@@ -8,8 +8,8 @@ on [www.startupsfortomorrow.de](https://www.startupsfortomorrow.de).
 
 - [x] Identify data sources for all 9 Inner Circle companies (Personio, Recruitee, manual)
 - [x] Sync script + GitHub Actions workflow (runs daily, publishes `data/public/jobs.json`)
-- [x] Design built as a self-updating script (`webflow-preview/embed.js`) instead of static inline code
-- [x] Made the repo public (needed so `jobs.json`/`embed.js` are fetchable with no auth)
+- [x] Design built as a self-updating script (`webflow-preview/embed-core.js`), fetched fresh on every page load — nothing to re-paste in Webflow for future changes
+- [x] Made the repo public (needed so `jobs.json`/`embed-core.js` are fetchable with no auth)
 - [x] Tested side by side with a page carrying its own colliding `.button`/`.tag`/`.card` styles — no bleed either way
 - [ ] Create the `/jobs` page in Webflow and paste in the one-time bootstrap snippet
 - [ ] Confirm the first daily sync run actually updates `data/public/jobs.json`
@@ -61,17 +61,15 @@ visibility** → **Make public**.
 1. In Webflow Designer, create a new page at `/jobs` (Pages panel → Add page).
 2. Add an **Embed** element (anywhere in the page body) and paste in the
    entire contents of [`webflow-preview/embed-snippet.html`](webflow-preview/embed-snippet.html)
-   (just two lines: an empty `<div>` and a `<script src="...">`).
+   (an empty `<div>` plus a small inline `<script>` — no external `<script
+   src="...">` tag at all).
 3. Publish the site.
 
-That's the only manual step, ever. The snippet doesn't contain any of the
-actual page logic — it loads
-[`webflow-preview/embed.js`](webflow-preview/embed.js), a small, essentially
-permanent **loader**, from jsDelivr's GitHub CDN. On every page load, that
-loader fetches the real page logic,
+That's the only manual step, ever. The snippet contains no page logic
+itself — on every page load it does a plain `fetch()` of
 [`webflow-preview/embed-core.js`](webflow-preview/embed-core.js) (styles,
-markup, filters, search — everything), directly from
-`raw.githubusercontent.com` and runs it.
+markup, filters, search — everything) straight from
+`raw.githubusercontent.com` and runs it with `eval()`.
 
 Its CSS is scoped under a `.sft-jobs` wrapper and its element IDs are
 prefixed (`sft-...`), so it can't collide with the rest of the site's
@@ -80,33 +78,29 @@ redefines `.button`/`.tag`/`.card` with clashing styles.
 
 ### 3. How changes reach the live site automatically
 
-- **`sync-jobs.yml`** — runs daily, regenerates `data/public/jobs.json`, and
-  commits it. It's fetched fresh (≤5 min cache) by `embed-core.js` on every
-  page load, so new/closed job postings show up automatically.
-- **Everything else** (design tweaks, new filters, copy, bug fixes): edit
-  [`embed-core.js`](webflow-preview/embed-core.js) and push to `main`. It's
-  fetched straight from `raw.githubusercontent.com` on every page load
-  (same short, reliable cache as `jobs.json`), so changes are live within a
-  few minutes — no CDN purge step, no human step in Webflow.
+Edit [`embed-core.js`](webflow-preview/embed-core.js) (design tweaks, new
+filters, copy, bug fixes) or let `sync-jobs.yml` update
+`data/public/jobs.json` (runs daily) — either way, push to `main` and
+you're done. Both files are fetched fresh via plain `fetch()` (not a
+`<script src>`) straight from `raw.githubusercontent.com` on every single
+page load, with no caching on the request itself (`cache: "no-store"`) and
+only `raw.githubusercontent.com`'s own short edge cache (a few minutes at
+most) in between. No CDN purge step, no human step in Webflow, ever again.
 
-**Why the split into two files, and why `embed.js` itself is loaded via
-jsDelivr instead of the same direct-from-GitHub approach:** GitHub serves
-raw files as `text/plain` with `X-Content-Type-Options: nosniff`, which
-makes browsers refuse to execute them as a `<script src>`. jsDelivr serves
-the correct `application/javascript` type, so it's needed for the one file
-that's actually loaded as a `<script src>` tag — but jsDelivr also caches
-GitHub **branch** references (like `@main`) in a way that can lag behind
-the actual latest commit by more than the stated cache window, even right
-after an explicit purge (observed firsthand: a purge reported
-`"status": "finished"` immediately, yet the CDN kept serving the previous
-commit's content for several minutes after). That's fine for `embed.js`,
-since it's intentionally tiny and essentially never changes — but it would
-make every real edit (design tweaks, new filters, bug fixes) land on the
-live site unpredictably late. So `embed.js` only does one thing: fetch the
-actual logic from `embed-core.js` via `fetch()` and `eval()` it — a request
-to `raw.githubusercontent.com`, not a `<script src>`, so its MIME type
-doesn't matter, and its cache window is the same short, reliable one
-`jobs.json` already uses.
+**Why not load `embed-core.js` as a `<script src>` instead of
+fetch+eval:** GitHub serves raw files as `text/plain` with
+`X-Content-Type-Options: nosniff`, which makes browsers refuse to execute
+them as a `<script src>`. An earlier version of this routed around that by
+loading a small stable loader from jsDelivr's GitHub CDN (which serves the
+correct JS content type) and having *that* fetch+eval the real logic — but
+jsDelivr's cache for GitHub **branch** references (`@main`) turned out to
+be unreliable in practice: different edge nodes served different, stale
+commits for the same file well after an explicit purge reported
+`"status": "finished"`, and a hard refresh on one visitor's machine wasn't
+enough to fix it since different requests could hit different stale edges.
+Doing the fetch+eval directly in the Embed's own inline `<script>` — never
+as a `<script src>` — sidesteps the MIME-type restriction entirely and
+removes jsDelivr (and its caching behavior) from the chain altogether.
 
 ## Local development
 

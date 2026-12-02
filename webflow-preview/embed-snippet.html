@@ -1,2 +1,16 @@
 <div id="sft-jobs-root"></div>
-<script src="https://cdn.jsdelivr.net/gh/sft2020/job-platform@main/webflow-preview/embed.js" defer></script>
+<script>
+(function () {
+  var url = "https://raw.githubusercontent.com/sft2020/job-platform/main/webflow-preview/embed-core.js";
+  fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (res) { return res.text(); })
+    .then(function (code) { (0, eval)(code); })
+    .catch(function (err) {
+      console.error("sft-jobs: failed to load embed-core.js", err);
+      var root = document.getElementById("sft-jobs-root");
+      if (root) {
+        root.innerHTML = '<div style="padding:2rem;text-align:center;color:#666;">Stellen konnten gerade nicht geladen werden.</div>';
+      }
+    });
+})();
+</script>

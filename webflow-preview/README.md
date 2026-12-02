@@ -1,19 +1,17 @@
 # Webflow embed
 
-Three files here:
+Two files here:
 
 - **`embed-snippet.html`** — paste this into a Webflow **Embed** element on
-  the `/jobs` page. **Once, ever.** It's intentionally tiny (an empty `<div>`
-  plus a `<script src>`) and doesn't contain any page logic itself.
-
-- **`embed.js`** — a small, essentially permanent loader, loaded by the
-  snippet above from jsDelivr's GitHub CDN. All it does is `fetch()` and
-  `eval()` `embed-core.js` straight from `raw.githubusercontent.com` on
-  every page load. This file should basically never need to change again —
-  see the main [README](../README.md) for why it's split this way (short
-  version: jsDelivr's cache for GitHub branch references can lag well
-  behind an actual push even after an explicit purge, which is fine for a
-  file that never changes, but not for one you're actively editing).
+  the `/jobs` page. **Once, ever.** It's intentionally tiny (an empty
+  `<div>` plus a small inline `<script>`) and contains no page logic
+  itself: it just does a plain `fetch()` of `embed-core.js` from
+  `raw.githubusercontent.com` on every page load and runs it with `eval()`.
+  Deliberately *not* a `<script src="...">` tag — see the main
+  [README](../README.md) for why (short version: GitHub's raw-file server
+  sends a header that blocks browsers from executing files loaded that
+  way, and a jsDelivr-based workaround turned out to have unreliable,
+  inconsistent CDN caching for this use case).
 
 - **`embed-core.js`** — the actual page: styles, markup, filters, search,
   the rotating CI card colors, everything. Edit this file and push to
