@@ -65,12 +65,13 @@ visibility** → **Make public**.
 3. Publish the site.
 
 That's the only manual step, ever. The snippet doesn't contain any of the
-actual page logic — it just loads
-[`webflow-preview/embed.js`](webflow-preview/embed.js) from jsDelivr's GitHub
-CDN, which builds the whole page (styles, markup, filters, search) at
-runtime. Any future change to `embed.js` in this repo goes out to the live
-Webflow page automatically — see below — with nothing to re-paste in
-Webflow.
+actual page logic — it loads
+[`webflow-preview/embed.js`](webflow-preview/embed.js), a small, essentially
+permanent **loader**, from jsDelivr's GitHub CDN. On every page load, that
+loader fetches the real page logic,
+[`webflow-preview/embed-core.js`](webflow-preview/embed-core.js) (styles,
+markup, filters, search — everything), directly from
+`raw.githubusercontent.com` and runs it.
 
 Its CSS is scoped under a `.sft-jobs` wrapper and its element IDs are
 prefixed (`sft-...`), so it can't collide with the rest of the site's
@@ -79,19 +80,33 @@ redefines `.button`/`.tag`/`.card` with clashing styles.
 
 ### 3. How changes reach the live site automatically
 
-Two independent GitHub Actions workflows handle this, no human step needed:
-
 - **`sync-jobs.yml`** — runs daily, regenerates `data/public/jobs.json`, and
-  commits it. It's fetched fresh (≤5 min CDN cache) by `embed.js` on every
+  commits it. It's fetched fresh (≤5 min cache) by `embed-core.js` on every
   page load, so new/closed job postings show up automatically.
-- **`purge-embed-cdn.yml`** — runs on every push to `main` that touches
-  `webflow-preview/embed.js`, and tells jsDelivr to immediately drop its
-  cached copy. The next time anyone loads `/jobs`, they get the new version
-  of the script — typically within a minute of the push, not jsDelivr's
-  normal ~7-day cache window.
+- **Everything else** (design tweaks, new filters, copy, bug fixes): edit
+  [`embed-core.js`](webflow-preview/embed-core.js) and push to `main`. It's
+  fetched straight from `raw.githubusercontent.com` on every page load
+  (same short, reliable cache as `jobs.json`), so changes are live within a
+  few minutes — no CDN purge step, no human step in Webflow.
 
-In short: edit `embed.js` (design tweaks, new filters, copy changes, bug
-fixes), push to `main`, done. The Webflow page updates itself.
+**Why the split into two files, and why `embed.js` itself is loaded via
+jsDelivr instead of the same direct-from-GitHub approach:** GitHub serves
+raw files as `text/plain` with `X-Content-Type-Options: nosniff`, which
+makes browsers refuse to execute them as a `<script src>`. jsDelivr serves
+the correct `application/javascript` type, so it's needed for the one file
+that's actually loaded as a `<script src>` tag — but jsDelivr also caches
+GitHub **branch** references (like `@main`) in a way that can lag behind
+the actual latest commit by more than the stated cache window, even right
+after an explicit purge (observed firsthand: a purge reported
+`"status": "finished"` immediately, yet the CDN kept serving the previous
+commit's content for several minutes after). That's fine for `embed.js`,
+since it's intentionally tiny and essentially never changes — but it would
+make every real edit (design tweaks, new filters, bug fixes) land on the
+live site unpredictably late. So `embed.js` only does one thing: fetch the
+actual logic from `embed-core.js` via `fetch()` and `eval()` it — a request
+to `raw.githubusercontent.com`, not a `<script src>`, so its MIME type
+doesn't matter, and its cache window is the same short, reliable one
+`jobs.json` already uses.
 
 ## Local development
 
@@ -114,13 +129,13 @@ npm run sync
   `data/manual-jobs.json`.
 - **Removing a company**: delete its entry from `config/companies.json`
   (and from `data/manual-jobs.json` if present), and from the `ROSTER` array
-  near the top of `webflow-preview/embed.js`. On the next sync its jobs
+  near the top of `webflow-preview/embed-core.js`. On the next sync its jobs
   disappear from `jobs.json` automatically.
 
 Adding a new company to `config/companies.json` or `data/manual-jobs.json`
 also needs the same entry added to the `ROSTER` array in
-`webflow-preview/embed.js`, so it shows up in the Startup filter and the
-overview list even before/without any open roles. Pushing that change to
+`webflow-preview/embed-core.js`, so it shows up in the Startup filter and
+the overview list even before/without any open roles. Pushing that change to
 `main` updates the live page automatically (see above) — nothing to do in
 Webflow.
 
@@ -129,12 +144,8 @@ Webflow.
 - `djoon`, `wiwin`, and `vidar` are not actually auto-crawled — the "manual"
   source is a maintained JSON file, by design, since none of the three expose
   a structured feed today.
-- `jobs.json` is served via `raw.githubusercontent.com`, which can cache a
-  file for a few minutes after a push. Fine for a once-a-day sync; if the
-  cadence ever needs to go much faster, move the file to a proper static
-  host (e.g. GitHub Pages or Cloudflare Pages) instead.
-- `embed.js` is loaded via jsDelivr's GitHub CDN rather than
-  `raw.githubusercontent.com` because GitHub serves raw files as
-  `text/plain` with `X-Content-Type-Options: nosniff`, which makes Chrome
-  refuse to execute them as a `<script src>` — jsDelivr serves the correct
-  `application/javascript` content type.
+- `jobs.json` and `embed-core.js` are both served via
+  `raw.githubusercontent.com`, which can cache a file for a few minutes
+  after a push. Fine for daily job updates and for iterating on the page;
+  if either ever needs to go live faster than that, move it to a proper
+  static host (e.g. GitHub Pages or Cloudflare Pages) instead.
