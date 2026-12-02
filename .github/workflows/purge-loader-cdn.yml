@@ -1,0 +1,16 @@
+name: Purge loader CDN cache (manual)
+
+# embed.js (the jsDelivr-loaded loader) should basically never change, so
+# this is a manual safety net rather than something that runs on every
+# push - trigger it from the Actions tab if jsDelivr ever serves a stale
+# copy of embed.js after an intentional edit to it.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for embed.js
+        run: |
+          curl -fsSL "https://purge.jsdelivr.net/gh/sft2020/job-platform@main/webflow-preview/embed.js"
