@@ -154,6 +154,7 @@
           <div class="filter-row"><span class="label">Startup</span><div class="scrollrow" id="sft-company-filters"></div></div>
           <div class="filter-row"><span class="label">Ort</span><div class="scrollrow" id="sft-location-filters"></div></div>
           <div class="filter-row"><span class="label">Art</span><div class="scrollrow" id="sft-type-filters"></div></div>
+          <div class="filter-row"><span class="label">Bereich</span><div class="scrollrow" id="sft-department-filters"></div></div>
         </div>
 
         <main>
@@ -212,6 +213,11 @@
     return EMPLOYMENT_LABELS[(code || "").toLowerCase()] || code || "Sonstige";
   }
 
+  function departmentLabel(department) {
+    const trimmed = (department || "").trim();
+    return trimmed || "Sonstige";
+  }
+
   // A job can match several location facets at once (e.g. a hybrid role based in
   // München matches both "München" and "Hybrid" - they are not mutually exclusive).
   function jobLocationFacets(job) {
@@ -237,7 +243,7 @@
       return;
     }
 
-    const state = { q: "", company: "all", location: "all", type: "all" };
+    const state = { q: "", company: "all", location: "all", type: "all", department: "all" };
 
     function renderChipGroup(containerId, stateKey, allLabel, entries) {
       const chip = (value, label, count) => `
@@ -255,16 +261,20 @@
       const byCompany = new Map();
       const byLocation = new Map();
       const byType = new Map();
+      const byDepartment = new Map();
       for (const j of jobs) {
         byCompany.set(j.companySlug, (byCompany.get(j.companySlug) || 0) + 1);
         for (const loc of jobLocationFacets(j)) byLocation.set(loc, (byLocation.get(loc) || 0) + 1);
         const type = employmentLabel(j.employmentType);
         byType.set(type, (byType.get(type) || 0) + 1);
+        const department = departmentLabel(j.department);
+        byDepartment.set(department, (byDepartment.get(department) || 0) + 1);
       }
 
       renderChipGroup("sft-company-filters", "company", "Alle", ROSTER.map((c) => [c.slug, c.name, byCompany.get(c.slug) || 0]));
       renderChipGroup("sft-location-filters", "location", "Alle", [...byLocation.entries()].sort((a, b) => b[1] - a[1]).map(([loc, n]) => [loc, loc, n]));
       renderChipGroup("sft-type-filters", "type", "Alle", [...byType.entries()].sort((a, b) => b[1] - a[1]).map(([type, n]) => [type, type, n]));
+      renderChipGroup("sft-department-filters", "department", "Alle", [...byDepartment.entries()].sort((a, b) => b[1] - a[1]).map(([department, n]) => [department, department, n]));
     }
 
     function renderRoster() {
@@ -291,6 +301,7 @@
       if (state.company !== "all" && job.companySlug !== state.company) return false;
       if (state.location !== "all" && !jobLocationFacets(job).includes(state.location)) return false;
       if (state.type !== "all" && employmentLabel(job.employmentType) !== state.type) return false;
+      if (state.department !== "all" && departmentLabel(job.department) !== state.department) return false;
       if (state.q && !searchHaystack(job).includes(state.q.toLowerCase())) return false;
       return true;
     }
