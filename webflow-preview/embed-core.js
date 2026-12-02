@@ -217,15 +217,12 @@
     "praktikum / werkstudent": "Praktikum/Werkstudent",
     temporary: "Befristet", part_time: "Teilzeit", "": "Sonstige"
   };
-  const ROSTER = [
-    { slug: "happybrush", name: "happybrush" }, { slug: "junglueck", name: "Junglück" },
-    { slug: "vetain", name: "Vetain" }, { slug: "got-bag", name: "got bag" },
-    { slug: "the-female-company", name: "The Female Company" }, { slug: "everdrop", name: "everdrop" },
-    { slug: "djoon", name: "djoon" }, { slug: "wiwin", name: "WIWIN" }, { slug: "vidar", name: "VIDAR" },
-    { slug: "founders-bay", name: "Founders Bay" }, { slug: "project-bay", name: "Project Bay" },
-    { slug: "critical-friends", name: "Critical Friends" }, { slug: "loewenzahn-organics", name: "Löwenzahn Organics" },
-    { slug: "panelretter", name: "Panelretter" }, { slug: "saendorn", name: "saendorn" }
-  ];
+  // Populated from jobs.json's "roster" field (itself generated from
+  // config/companies.json by scripts/sync.js) rather than hardcoded here, so
+  // adding/removing a company never requires touching this file - see
+  // scripts/check-roster.js, which keeps config/companies.json itself in sync
+  // with www.startupsfortomorrow.de's member list.
+  let ROSTER = [];
 
   function employmentLabel(code) {
     return EMPLOYMENT_LABELS[(code || "").toLowerCase()] || code || "Sonstige";
@@ -261,6 +258,7 @@
       const res = await fetch(JOBS_URL, { cache: "no-store" });
       const data = await res.json();
       jobs = data.jobs || [];
+      ROSTER = data.roster || [];
     } catch (e) {
       document.getElementById("sft-results").innerHTML = '<div class="empty">Stellen konnten gerade nicht geladen werden.</div>';
       return;

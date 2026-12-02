@@ -18,7 +18,11 @@ Two files here:
   `main` to change anything about the live page — no CDN purge, nothing to
   re-paste in Webflow. CSS is scoped under a `.sft-jobs` wrapper and
   element IDs are prefixed `sft-...`, so it can't collide with the rest of
-  the site's styles.
+  the site's styles. The company roster (Startup filter, overview list)
+  comes from `jobs.json`'s `roster` field at runtime, not from anything
+  hardcoded here - adding/removing a company never needs an edit to this
+  file either (see the main README's "Keeping the member roster itself in
+  sync").
 
 - **`index.html`** — the original static design prototype used to validate
   the look before building the live embed (reads a local `jobs.json`

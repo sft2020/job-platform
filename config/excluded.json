@@ -1,0 +1,12 @@
+[
+  {
+    "homepage": "heycircle.com",
+    "name": "hey circle",
+    "reason": "Excluded on request, even though it has usable data."
+  },
+  {
+    "homepage": "klosterkitchen.de",
+    "name": "Kloster Kitchen",
+    "reason": "Excluded on request. Has a Personio feed (curameo-ag.jobs.personio.de) that was found but deliberately not added."
+  }
+]

@@ -42,12 +42,19 @@ async function main() {
   const jobs = await collectJobs(companies);
   console.log(`Collected ${jobs.length} job(s) total across ${companies.length} compan(y/ies).`);
 
+  // The roster (every tracked company, regardless of whether it currently has
+  // open roles) ships inside jobs.json too, so the embed's company filter and
+  // overview list stay in sync with config/companies.json automatically -
+  // nothing to edit in webflow-preview/embed-core.js when a company is added
+  // or removed (see scripts/check-roster.js).
+  const roster = companies.map((c) => ({ slug: c.slug, name: c.name }));
+
   await mkdir(fileURLToPath(new URL("../data/public", import.meta.url)), { recursive: true });
   await writeFile(
     OUTPUT_PATH,
-    JSON.stringify({ generatedAt: new Date().toISOString(), jobs }, null, 2)
+    JSON.stringify({ generatedAt: new Date().toISOString(), roster, jobs }, null, 2)
   );
-  console.log(`Wrote ${jobs.length} job(s) to data/public/jobs.json`);
+  console.log(`Wrote ${jobs.length} job(s) and a ${roster.length}-company roster to data/public/jobs.json`);
 }
 
 main().catch((err) => {

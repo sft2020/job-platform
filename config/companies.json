@@ -1,85 +1,160 @@
 [
   {
+    "slug": "adventsome",
+    "name": "Adventsome",
+    "homepage": "adventsome.de",
+    "type": "manual"
+  },
+  {
+    "slug": "critical-friends",
+    "name": "Critical Friends",
+    "homepage": "critical-friends.org",
+    "type": "manual"
+  },
+  {
+    "slug": "djoon",
+    "name": "djoon",
+    "homepage": "djoon.de",
+    "type": "manual"
+  },
+  {
+    "slug": "everdrop",
+    "name": "everdrop",
+    "homepage": "everdrop.de",
+    "type": "recruitee",
+    "feedUrl": "https://everdrop.recruitee.com/api/offers/"
+  },
+  {
+    "slug": "fairster",
+    "name": "Fairster",
+    "homepage": "fairster.de",
+    "type": "manual"
+  },
+  {
+    "slug": "fit-froehlich",
+    "name": "fit & fröhlich",
+    "homepage": "fitundfroehlich.de",
+    "type": "manual"
+  },
+  {
+    "slug": "founders-bay",
+    "name": "Founders Bay",
+    "homepage": "founders-bay.io",
+    "type": "join",
+    "feedUrl": "https://join.com/companies/founders-bay"
+  },
+  {
+    "slug": "got-bag",
+    "name": "got bag",
+    "homepage": "got-bag.com",
+    "type": "personio",
+    "feedUrl": "https://got-bag-gmbh.jobs.personio.de/xml"
+  },
+  {
     "slug": "happybrush",
     "name": "happybrush",
+    "homepage": "happybrush.de",
     "type": "personio",
     "feedUrl": "https://happybrush.jobs.personio.de/xml"
   },
   {
     "slug": "junglueck",
     "name": "Junglück",
+    "homepage": "junglueck.de",
     "type": "personio",
     "feedUrl": "https://junglueck.jobs.personio.de/xml"
   },
   {
-    "slug": "vetain",
-    "name": "Vetain",
-    "type": "personio",
-    "feedUrl": "https://vetain.jobs.personio.com/xml"
-  },
-  {
-    "slug": "got-bag",
-    "name": "got bag",
-    "type": "personio",
-    "feedUrl": "https://got-bag-gmbh.jobs.personio.de/xml"
-  },
-  {
-    "slug": "the-female-company",
-    "name": "The Female Company",
-    "type": "personio",
-    "feedUrl": "https://thefemalecompany.jobs.personio.de/xml"
-  },
-  {
-    "slug": "everdrop",
-    "name": "everdrop",
-    "type": "recruitee",
-    "feedUrl": "https://everdrop.recruitee.com/api/offers/"
-  },
-  {
-    "slug": "djoon",
-    "name": "djoon",
-    "type": "manual"
-  },
-  {
-    "slug": "wiwin",
-    "name": "WIWIN",
-    "type": "manual"
-  },
-  {
-    "slug": "vidar",
-    "name": "VIDAR",
-    "type": "manual"
-  },
-  {
-    "slug": "founders-bay",
-    "name": "Founders Bay",
-    "type": "join",
-    "feedUrl": "https://join.com/companies/founders-bay"
-  },
-  {
-    "slug": "project-bay",
-    "name": "Project Bay",
-    "type": "join",
-    "feedUrl": "https://join.com/companies/projectbay"
-  },
-  {
-    "slug": "critical-friends",
-    "name": "Critical Friends",
+    "slug": "leichter-leben",
+    "name": "Leichter leben",
+    "homepage": "leichter-leben.help",
     "type": "manual"
   },
   {
     "slug": "loewenzahn-organics",
     "name": "Löwenzahn Organics",
+    "homepage": "loewenzahnorganics.com",
+    "type": "manual"
+  },
+  {
+    "slug": "msm-tax",
+    "name": "MSM Tax",
+    "homepage": "msm.tax",
+    "type": "manual"
+  },
+  {
+    "slug": "oyess",
+    "name": "OYESS",
+    "homepage": "oyess.de",
+    "type": "manual"
+  },
+  {
+    "slug": "pack-satt",
+    "name": "pack&satt",
+    "homepage": "packundsatt.de",
     "type": "manual"
   },
   {
     "slug": "panelretter",
     "name": "Panelretter",
+    "homepage": "panelretter.de",
     "type": "manual"
+  },
+  {
+    "slug": "project-bay",
+    "name": "Project Bay",
+    "homepage": "project-bay.de",
+    "type": "join",
+    "feedUrl": "https://join.com/companies/projectbay"
   },
   {
     "slug": "saendorn",
     "name": "saendorn",
+    "homepage": "saendorn.de",
+    "type": "manual"
+  },
+  {
+    "slug": "schokoschatz",
+    "name": "SchokoSchatz",
+    "homepage": "schokoschatz.com",
+    "type": "manual"
+  },
+  {
+    "slug": "soapi",
+    "name": "Soapi",
+    "homepage": "thesoapi.com",
+    "type": "manual"
+  },
+  {
+    "slug": "startnext",
+    "name": "Startnext",
+    "homepage": "startnext.com",
+    "type": "manual"
+  },
+  {
+    "slug": "the-female-company",
+    "name": "The Female Company",
+    "homepage": "thefemalecompany.com",
+    "type": "personio",
+    "feedUrl": "https://thefemalecompany.jobs.personio.de/xml"
+  },
+  {
+    "slug": "vetain",
+    "name": "Vetain",
+    "homepage": "vetain.de",
+    "type": "personio",
+    "feedUrl": "https://vetain.jobs.personio.com/xml"
+  },
+  {
+    "slug": "vidar",
+    "name": "VIDAR",
+    "homepage": "vidar-sport.de",
+    "type": "manual"
+  },
+  {
+    "slug": "wiwin",
+    "name": "WIWIN",
+    "homepage": "wiwin.de",
     "type": "manual"
   }
 ]

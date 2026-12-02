@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-maintained job lists for Inner Circle companies with no public job-feed API (djoon, wiwin, vidar currently list openings only as plain text on their own career pages). Edit this file whenever one of these companies opens or closes a role; the sync picks it up on the next run. Each job needs at least a 'title'; an empty array means no open roles. 'id' must stay stable for a given role so the sync can tell an edit apart from a new posting - change it only when the role itself is a genuinely new posting.",
+  "_comment": "Hand-maintained job lists for companies with no public job-feed API. Edit this file whenever one of these companies opens or closes a role; the sync picks it up on the next run. Each job needs at least a 'title'; an empty array means no open roles (either genuinely none right now, or - for companies added by scripts/check-roster.js without a detected feed - not yet checked by hand). 'id' must stay stable for a given role so the sync can tell an edit apart from a new posting - change it only when the role itself is a genuinely new posting.",
   "djoon": [
     {
       "id": "lagermitarbeiter-kommissionierer",
@@ -81,5 +81,15 @@
       "applyUrl": "https://panelretter.de/pages/wir-suchen-dich"
     }
   ],
-  "saendorn": []
+  "saendorn": [],
+  "oyess": [],
+  "adventsome": [],
+  "fairster": [],
+  "fit-froehlich": [],
+  "msm-tax": [],
+  "pack-satt": [],
+  "schokoschatz": [],
+  "soapi": [],
+  "startnext": [],
+  "leichter-leben": []
 }

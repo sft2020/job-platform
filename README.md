@@ -13,8 +13,8 @@ them show up, live and auto-updating, on a `/jobs` page on
 - [x] Design built as a self-updating script (`webflow-preview/embed-core.js`), fetched fresh on every page load — nothing to re-paste in Webflow for future changes
 - [x] Made the repo public (needed so `jobs.json`/`embed-core.js` are fetchable with no auth)
 - [x] Tested side by side with a page carrying its own colliding `.button`/`.tag`/`.card` styles — no bleed either way
-- [ ] Create the `/jobs` page in Webflow and paste in the one-time bootstrap snippet
-- [ ] Confirm the first daily sync run actually updates `data/public/jobs.json`
+- [x] `/jobs` page created in Webflow with the bootstrap snippet pasted in
+- [x] Weekly roster check (`scripts/check-roster.js`) keeps the company list itself in sync with the site, not just each company's jobs
 
 ## How it works
 
@@ -36,10 +36,10 @@ which:
      needs one further fetch of its own `join.com/companies/{slug}/{id}`
      page, which embeds the same way.
    - **manual** companies: hand-maintained entries in
-     [`data/manual-jobs.json`](data/manual-jobs.json) (`djoon`, `wiwin`,
-     `vidar`, `critical-friends`, `loewenzahn-organics`, `panelretter`,
-     `saendorn` — these have no public job-feed API today; their career
-     pages just list roles as plain text).
+     [`data/manual-jobs.json`](data/manual-jobs.json) - no public job-feed
+     API found for these (see "Keeping the member roster itself in sync"
+     and "Known limitations" below for how they get added this way and
+     what that means).
 3. Normalizes all of the above into one common shape and writes it to
    [`data/public/jobs.json`](data/public/jobs.json), which the workflow
    commits back to the repo.
@@ -47,13 +47,15 @@ which:
    file straight from GitHub on every page load — no database, no backend,
    no Webflow CMS involved.
 
-**Excluded on request:** `hey circle` (left out deliberately), `oyess` (no
-careers page at all), and `kloster-kitchen` (left out deliberately - its
-feed was found but excluded on request before it was added). Also excluded:
-`adventsome`, `fairster`, `fitundfroehlich`, `leichter-leben`, `msm.tax`,
-`packundsatt`, `schokoschatz`, `thesoapi`, and `startnext` — all Netzwerk-
-mitglieder with no careers page found on their site (`startnext` blocks
-automated requests, so this one is unconfirmed rather than certain).
+**Deliberately excluded** (see [`config/excluded.json`](config/excluded.json),
+respected by the roster check below so these are never re-added even while
+still listed on the site): `hey circle` and `kloster-kitchen` (the latter
+has a working Personio feed - `curameo-ag.jobs.personio.de` - that was found
+but is excluded on request).
+
+Every other listed company is tracked, even ones with no open roles or no
+detectable feed (shown as "manual" with an empty job list until someone
+checks by hand and fills it in - see "Known limitations").
 
 ## One-time setup
 
@@ -115,6 +117,35 @@ Doing the fetch+eval directly in the Embed's own inline `<script>` — never
 as a `<script src>` — sidesteps the MIME-type restriction entirely and
 removes jsDelivr (and its caching behavior) from the chain altogether.
 
+## Keeping the member roster itself in sync
+
+Beyond syncing each tracked company's jobs daily, a separate weekly workflow
+(`check-roster.yml`, running `scripts/check-roster.js`) keeps
+`config/companies.json` itself in sync with
+[www.startupsfortomorrow.de/ueber-uns](https://www.startupsfortomorrow.de/ueber-uns):
+
+- A company no longer listed in either the Inner Circle or Netzwerkmitglieder
+  section is removed from `config/companies.json` (and its entry in
+  `data/manual-jobs.json`, if any) - its jobs disappear from the site on the
+  next sync.
+- A company listed on the site but not yet tracked is added automatically.
+  The script makes a best-effort attempt to detect its feed (checking the
+  homepage and a few common career-page paths for a Personio, Recruitee, or
+  join.com reference); if nothing is found, it's added as `"type": "manual"`
+  with an empty job list, the same way `djoon`/`wiwin`/etc. started out -
+  someone can fill in real roles by hand later, same as any other manual
+  company.
+- Companies in [`config/excluded.json`](config/excluded.json) are never
+  re-added, even while still listed on the site.
+
+This runs right before the normal job sync in the same workflow, so a
+membership change and its jobs can both go live within the same run. Trigger
+it on demand: Actions tab → "Check member roster" → Run workflow.
+
+Matching is by **homepage domain** (a `homepage` field on each
+`config/companies.json` entry), not by name or slug, since those can be
+spelled differently between the site and a company's own branding.
+
 ## Local development
 
 ```bash
@@ -123,7 +154,11 @@ npm run sync
 # writes data/public/jobs.json
 ```
 
-## Adding or removing a company
+## Adding or removing a company by hand
+
+Usually this happens automatically (see above) once a week, but to do it
+immediately rather than wait for the scheduled check, or to fix something
+the auto-detection got wrong:
 
 - **Personio or Recruitee company**: add an entry to
   `config/companies.json` with its feed URL. Find the Personio feed by
@@ -139,26 +174,37 @@ npm run sync
   `"type": "manual"`, then maintain its open roles by hand in
   `data/manual-jobs.json`.
 - **Removing a company**: delete its entry from `config/companies.json`
-  (and from `data/manual-jobs.json` if present), and from the `ROSTER` array
-  near the top of `webflow-preview/embed-core.js`. On the next sync its jobs
-  disappear from `jobs.json` automatically.
+  (and from `data/manual-jobs.json` if present). Add it to
+  `config/excluded.json` too if it should stay excluded even though it's
+  still listed on the site - otherwise the next roster check just re-adds it.
 
-Adding a new company to `config/companies.json` or `data/manual-jobs.json`
-also needs the same entry added to the `ROSTER` array in
-`webflow-preview/embed-core.js`, so it shows up in the Startup filter and
-the overview list even before/without any open roles. Pushing that change to
-`main` updates the live page automatically (see above) — nothing to do in
-Webflow.
+Every `config/companies.json` entry needs a `slug`, a `name`, a `homepage`
+(bare domain, no `https://`/`www.` - this is what the roster check matches
+on), and a `type`. Nothing needs to be touched in
+`webflow-preview/embed-core.js` or anywhere else - the company list the
+embed shows (Startup filter, overview) is generated from
+`config/companies.json` into `jobs.json`'s `roster` field by every sync run.
 
 ## Known limitations
 
-- The "manual" companies (`djoon`, `wiwin`, `vidar`, `critical-friends`,
-  `loewenzahn-organics`, `panelretter`, `saendorn`) are not actually
-  auto-crawled — it's a maintained JSON file, by design, since none of them
-  expose a structured feed today.
-- `startnext` (a Netzwerkmitglied) blocks automated requests entirely, so
-  whether it has a careers page at all is unconfirmed rather than ruled
-  out - worth a manual look if it should be included.
+- "manual" companies are never actually auto-crawled for their job
+  listings — `data/manual-jobs.json` is a maintained file, by design, for
+  any company with no structured feed. Several were added this way by the
+  roster check with an empty list (it found no feed, not necessarily that
+  there are no open roles) - worth a look by hand occasionally to see if
+  any of them actually have roles worth listing.
+- The roster check's feed auto-detection only looks at static HTML (the
+  homepage and a few common career-page paths), so an ATS embedded via
+  client-side JavaScript (as several companies' Personio/Recruitee widgets
+  are) won't be found this way even though a feed exists - it'll be added
+  as "manual" instead, same as a company with no feed at all. Worth a
+  manual look (open the career page's dev tools, check Network for a
+  request to `*.jobs.personio.de`/`.com` or `*.recruitee.com`) for any
+  newly auto-added "manual" company before assuming it truly has no feed.
+- `startnext` blocks automated requests entirely, so even the roster
+  check's homepage fetch for it fails - it's tracked as "manual" with an
+  empty list by default rather than something confirmed to have no careers
+  page.
 - The join.com fetcher makes one request per job (to get its full
   description) in addition to the one request for the company's job list,
   so a join.com company with many open roles means proportionally more
