@@ -40,6 +40,13 @@
       background: var(--surface); color: var(--ink); border: 2px solid var(--border); border-radius: 1.5rem;
       padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem;
     }
+    .sft-jobs .filterbar .reset-row { display: flex; justify-content: flex-end; }
+    .sft-jobs .reset-link {
+      background: none; border: none; padding: 0; margin: 0; font: inherit; font-size: 0.78rem;
+      color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em;
+      transition: color 0.15s ease;
+    }
+    .sft-jobs .reset-link:hover { color: var(--mint); }
     .sft-jobs .filterbar .search {
       width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--tag-bg);
       color: inherit; font: inherit; font-size: 0.95rem; padding-bottom: 0.6rem; min-width: 0;
@@ -171,6 +178,7 @@
         </header>
 
         <div class="filterbar">
+          <div class="reset-row"><button type="button" class="reset-link" id="sft-reset-filters">Filter zur&uuml;cksetzen</button></div>
           <input id="sft-q" class="search" type="text" placeholder="Jobtitel, Ort, Team suchen…" autocomplete="off">
           <div class="filter-row"><span class="label">Startup</span><div class="scrollrow" id="sft-company-filters"></div></div>
           <div class="filter-row"><span class="label">Branche</span><div class="scrollrow" id="sft-industry-filters"></div></div>
@@ -387,6 +395,14 @@
     }
 
     document.getElementById("sft-q").addEventListener("input", (e) => { state.q = e.target.value; update(); });
+
+    document.getElementById("sft-reset-filters").addEventListener("click", () => {
+      state.q = "";
+      state.company = "all"; state.industry = "all"; state.location = "all";
+      state.type = "all"; state.department = "all";
+      document.getElementById("sft-q").value = "";
+      update();
+    });
 
     renderRoster();
     update();

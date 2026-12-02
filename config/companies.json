@@ -24,7 +24,7 @@
     "slug": "everdrop",
     "name": "everdrop",
     "homepage": "everdrop.de",
-    "industry": "Haushalt & Nachhaltigkeit",
+    "industry": "Haushalt",
     "type": "recruitee",
     "feedUrl": "https://everdrop.recruitee.com/api/offers/"
   },
@@ -32,14 +32,14 @@
     "slug": "fairster",
     "name": "Fairster",
     "homepage": "fairster.de",
-    "industry": "Energie & Nachhaltigkeit",
+    "industry": "Energie",
     "type": "manual"
   },
   {
     "slug": "fit-froehlich",
     "name": "fit & fröhlich",
     "homepage": "fitundfroehlich.de",
-    "industry": "Gesundheit & Fitness",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
@@ -54,7 +54,7 @@
     "slug": "got-bag",
     "name": "got bag",
     "homepage": "got-bag.com",
-    "industry": "Mode & Accessoires",
+    "industry": "Fashion",
     "type": "personio",
     "feedUrl": "https://got-bag-gmbh.jobs.personio.de/xml"
   },
@@ -78,14 +78,14 @@
     "slug": "leichter-leben",
     "name": "Leichter leben",
     "homepage": "leichter-leben.help",
-    "industry": "Gesundheit & Fitness",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
     "slug": "loewenzahn-organics",
     "name": "Löwenzahn Organics",
     "homepage": "loewenzahnorganics.com",
-    "industry": "Gesundheit & Fitness",
+    "industry": "Food & Genuss",
     "type": "manual"
   },
   {
@@ -106,14 +106,14 @@
     "slug": "pack-satt",
     "name": "pack&satt",
     "homepage": "packundsatt.de",
-    "industry": "Haushalt & Nachhaltigkeit",
+    "industry": "Haushalt",
     "type": "manual"
   },
   {
     "slug": "panelretter",
     "name": "Panelretter",
     "homepage": "panelretter.de",
-    "industry": "Energie & Nachhaltigkeit",
+    "industry": "Energie",
     "type": "manual"
   },
   {
@@ -128,7 +128,7 @@
     "slug": "saendorn",
     "name": "saendorn",
     "homepage": "saendorn.de",
-    "industry": "Mode & Accessoires",
+    "industry": "Fashion",
     "type": "manual"
   },
   {
@@ -142,7 +142,7 @@
     "slug": "soapi",
     "name": "Soapi",
     "homepage": "thesoapi.com",
-    "industry": "Haushalt & Nachhaltigkeit",
+    "industry": "Haushalt",
     "type": "manual"
   },
   {
@@ -164,7 +164,7 @@
     "slug": "vetain",
     "name": "Vetain",
     "homepage": "vetain.de",
-    "industry": "Gesundheit & Fitness",
+    "industry": "Food & Genuss",
     "type": "personio",
     "feedUrl": "https://vetain.jobs.personio.com/xml"
   },
@@ -172,7 +172,7 @@
     "slug": "vidar",
     "name": "VIDAR",
     "homepage": "vidar-sport.de",
-    "industry": "Mode & Accessoires",
+    "industry": "Fashion",
     "type": "manual"
   },
   {

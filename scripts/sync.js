@@ -37,10 +37,28 @@ async function collectJobs(companies) {
   return jobs;
 }
 
+function warnAboutMissingDescriptions(jobs) {
+  // A job with no description shows "Keine Beschreibung verfügbar." on the live
+  // page instead of real content - almost always a sign that a manual company's
+  // entry in data/manual-jobs.json was added with just title/location/applyUrl
+  // and never had its "description" filled in. Surfaced here (GitHub Actions
+  // logs, visible on every sync run) so it gets caught and fixed right away
+  // instead of sitting unnoticed on the live site.
+  const missing = jobs.filter((j) => !j.description || !j.description.trim());
+  for (const j of missing) {
+    console.warn(`[missing description] ${j.companySlug}: "${j.title}" has no description - add one to data/manual-jobs.json (or check the source feed).`);
+  }
+  return missing.length;
+}
+
 async function main() {
   const companies = JSON.parse(await readFile(COMPANIES_PATH, "utf-8"));
   const jobs = await collectJobs(companies);
   console.log(`Collected ${jobs.length} job(s) total across ${companies.length} compan(y/ies).`);
+  const missingCount = warnAboutMissingDescriptions(jobs);
+  if (missingCount > 0) {
+    console.warn(`${missingCount} job(s) have no description - see warnings above.`);
+  }
 
   // The roster (every tracked company, regardless of whether it currently has
   // open roles) ships inside jobs.json too, so the embed's company filter and

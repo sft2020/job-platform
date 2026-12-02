@@ -172,7 +172,12 @@ the auto-detection got wrong:
   name"`).
 - **Company with no feed**: add it to `config/companies.json` with
   `"type": "manual"`, then maintain its open roles by hand in
-  `data/manual-jobs.json`.
+  `data/manual-jobs.json`. Whenever a role actually gets added there (not
+  just an empty placeholder list), always fill in its `description` (the
+  full posting text/HTML from the company's own careers page, not just a
+  `title`/`location`/`applyUrl`) - otherwise the live page shows "Keine
+  Beschreibung verfügbar." instead of real content. `scripts/sync.js` warns
+  in the sync log about any job missing one; check that log after every run.
 - **Removing a company**: delete its entry from `config/companies.json`
   (and from `data/manual-jobs.json` if present). Add it to
   `config/excluded.json` too if it should stay excluded even though it's
@@ -182,9 +187,9 @@ Every `config/companies.json` entry needs a `slug`, a `name`, a `homepage`
 (bare domain, no `https://`/`www.` - this is what the roster check matches
 on), a `type`, and an `industry` (free text, used for the Branche filter -
 pick one of the existing values where it fits, e.g. "Kosmetik & Pflege",
-"Gesundheit & Fitness", "Mode & Accessoires", "Food & Genuss", "Haushalt &
-Nachhaltigkeit", "Energie & Nachhaltigkeit", "Finance & Investment",
-"Beratung & Impact", rather than inventing a near-duplicate; a company the
+"Food & Genuss" (also covers Gesundheit & Fitness - the two were merged into
+one Branche filter entry), "Fashion", "Haushalt", "Energie", "Finance &
+Investment", "Beratung & Impact", rather than inventing a near-duplicate; a company the
 roster check adds automatically has no `industry` set, falls back to
 "Sonstige" in the embed, and is worth assigning a real one by hand).
 Nothing needs to be touched in `webflow-preview/embed-core.js` or anywhere
