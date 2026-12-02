@@ -49,9 +49,9 @@ which:
 
 **Deliberately excluded** (see [`config/excluded.json`](config/excluded.json),
 respected by the roster check below so these are never re-added even while
-still listed on the site): `hey circle` and `kloster-kitchen` (the latter
-has a working Personio feed - `curameo-ag.jobs.personio.de` - that was found
-but is excluded on request).
+still listed on the site): `hey circle`, `kloster-kitchen` (has a working
+Personio feed - `curameo-ag.jobs.personio.de` - that was found but is
+excluded on request), and `panelretter` (excluded on request).
 
 Every other listed company is tracked, even ones with no open roles or no
 detectable feed (shown as "manual" with an empty job list until someone
@@ -187,8 +187,8 @@ Every `config/companies.json` entry needs a `slug`, a `name`, a `homepage`
 (bare domain, no `https://`/`www.` - this is what the roster check matches
 on), a `type`, and an `industry` (free text, used for the Branche filter -
 pick one of the existing values where it fits, e.g. "Kosmetik & Pflege",
-"Food & Genuss" (also covers Gesundheit & Fitness - the two were merged into
-one Branche filter entry), "Fashion", "Haushalt", "Energie", "Finance &
+"Food" (also covers Gesundheit & Fitness - the two were merged into one
+Branche filter entry), "Fashion", "Haushalt", "Energie", "Finance &
 Investment", "Beratung & Impact", rather than inventing a near-duplicate; a company the
 roster check adds automatically has no `industry` set, falls back to
 "Sonstige" in the embed, and is worth assigning a real one by hand).

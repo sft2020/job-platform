@@ -8,5 +8,10 @@
     "homepage": "klosterkitchen.de",
     "name": "Kloster Kitchen",
     "reason": "Excluded on request. Has a Personio feed (curameo-ag.jobs.personio.de) that was found but deliberately not added."
+  },
+  {
+    "homepage": "panelretter.de",
+    "name": "Panelretter",
+    "reason": "Excluded on request."
   }
 ]

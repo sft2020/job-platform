@@ -3,7 +3,7 @@
     "slug": "adventsome",
     "name": "Adventsome",
     "homepage": "adventsome.de",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
@@ -17,7 +17,7 @@
     "slug": "djoon",
     "name": "djoon",
     "homepage": "djoon.de",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
@@ -39,7 +39,7 @@
     "slug": "fit-froehlich",
     "name": "fit & fröhlich",
     "homepage": "fitundfroehlich.de",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
@@ -78,14 +78,14 @@
     "slug": "leichter-leben",
     "name": "Leichter leben",
     "homepage": "leichter-leben.help",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
     "slug": "loewenzahn-organics",
     "name": "Löwenzahn Organics",
     "homepage": "loewenzahnorganics.com",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
@@ -110,13 +110,6 @@
     "type": "manual"
   },
   {
-    "slug": "panelretter",
-    "name": "Panelretter",
-    "homepage": "panelretter.de",
-    "industry": "Energie",
-    "type": "manual"
-  },
-  {
     "slug": "project-bay",
     "name": "Project Bay",
     "homepage": "project-bay.de",
@@ -135,7 +128,7 @@
     "slug": "schokoschatz",
     "name": "SchokoSchatz",
     "homepage": "schokoschatz.com",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "manual"
   },
   {
@@ -164,7 +157,7 @@
     "slug": "vetain",
     "name": "Vetain",
     "homepage": "vetain.de",
-    "industry": "Food & Genuss",
+    "industry": "Food",
     "type": "personio",
     "feedUrl": "https://vetain.jobs.personio.com/xml"
   },

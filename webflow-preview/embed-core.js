@@ -40,7 +40,7 @@
       background: var(--surface); color: var(--ink); border: 2px solid var(--border); border-radius: 1.5rem;
       padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem;
     }
-    .sft-jobs .filterbar .reset-row { display: flex; justify-content: flex-end; }
+    .sft-jobs .reset-row { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
     .sft-jobs .reset-link {
       background: none; border: none; padding: 0; margin: 0; font: inherit; font-size: 0.78rem;
       color: var(--ink-soft); cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em;
@@ -112,9 +112,13 @@
     .sft-jobs .card.is-dark .tag.is-type { background: var(--mint); color: #000; border-color: var(--mint); }
 
     .sft-jobs .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; flex-wrap: wrap; }
+    /* Fixed width (sized for the longer of the two states) so switching between
+       "Beschreibung anzeigen" and "Beschreibung ausblenden" never changes the
+       button's own box size and nudges the apply button next to it. */
     .sft-jobs .detail-toggle {
       background: none; border: none; color: var(--ink); font: inherit; font-size: 0.82rem;
       font-weight: 600; cursor: pointer; padding: 0.2rem 0; text-decoration: underline; text-underline-offset: 2px;
+      min-width: 15ch; text-align: left; flex: 0 0 auto;
     }
     .sft-jobs a.apply {
       background: var(--apply-bg); color: var(--apply-ink); text-decoration: none; text-transform: uppercase;
@@ -155,8 +159,20 @@
     .sft-jobs .roster-item {
       border: 2px solid var(--border); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.84rem;
       display: flex; justify-content: space-between; gap: 0.6rem; color: var(--ink-soft); background: var(--surface);
+      width: 100%; text-align: left; font-family: inherit; appearance: none; margin: 0; cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .sft-jobs .roster-item b { color: var(--ink); font-weight: 600; }
+    .sft-jobs .roster-item b { color: var(--ink); font-weight: 600; transition: color 0.15s ease; }
+    /* Hover highlight cycles through the same CI colors the job cards above use,
+       so clicking through the overview feels like part of the same system. */
+    .sft-jobs .roster-item:hover { background: var(--tag-bg); }
+    .sft-jobs .roster-item.is-mint:hover { background: var(--mint); }
+    .sft-jobs .roster-item.is-rosa:hover { background: var(--lachs-light); }
+    .sft-jobs .roster-item.is-apple:hover { background: var(--apple); }
+    .sft-jobs .roster-item.is-orange:hover { background: var(--lachs); color: #fff; }
+    .sft-jobs .roster-item.is-orange:hover b { color: #fff; }
+    .sft-jobs .roster-item.is-dark:hover { background: var(--green-dark); color: var(--mint); }
+    .sft-jobs .roster-item.is-dark:hover b { color: var(--mint); }
 
     .sft-jobs footer.sft-foot {
       margin-top: 3.5rem; background: var(--green-dark); color: var(--mint); border-radius: 1.5rem;
@@ -177,8 +193,8 @@
           <p class="sub">Hier findest du alle offenen Stellen unserer Mitgliedsunternehmen. Vielleicht ist dein nächster Job mit Sinn dabei?</p>
         </header>
 
+        <div class="reset-row"><button type="button" class="reset-link" id="sft-reset-filters">Filter zur&uuml;cksetzen</button></div>
         <div class="filterbar">
-          <div class="reset-row"><button type="button" class="reset-link" id="sft-reset-filters">Filter zur&uuml;cksetzen</button></div>
           <input id="sft-q" class="search" type="text" placeholder="Jobtitel, Ort, Team suchen…" autocomplete="off">
           <div class="filter-row"><span class="label">Startup</span><div class="scrollrow" id="sft-company-filters"></div></div>
           <div class="filter-row"><span class="label">Branche</span><div class="scrollrow" id="sft-industry-filters"></div></div>
@@ -280,6 +296,7 @@
     }
 
     const state = { q: "", company: "all", industry: "all", location: "all", type: "all", department: "all" };
+    const CARD_VARIANTS = ["is-mint", "is-orange", "is-rosa", "", "is-apple", "is-dark"];
 
     function jobIndustry(job) {
       const company = ROSTER.find((r) => r.slug === job.companySlug);
@@ -325,10 +342,22 @@
     function renderRoster() {
       const counts = new Map();
       for (const j of jobs) counts.set(j.companySlug, (counts.get(j.companySlug) || 0) + 1);
-      document.getElementById("sft-roster").innerHTML = ROSTER.map((c) => {
+      const el = document.getElementById("sft-roster");
+      el.innerHTML = ROSTER.map((c, i) => {
         const n = counts.get(c.slug) || 0;
-        return `<div class="roster-item"><b>${c.name}</b><span>${n > 0 ? n + " offen" : "keine offenen Stellen"}</span></div>`;
+        const variant = CARD_VARIANTS[i % CARD_VARIANTS.length];
+        return `
+          <button type="button" class="roster-item ${variant}" data-company="${c.slug}">
+            <b>${c.name}</b><span>${n > 0 ? n + " offen" : "keine offenen Stellen"}</span>
+          </button>`;
       }).join("");
+      el.querySelectorAll(".roster-item").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          state.company = btn.dataset.company;
+          update();
+          document.querySelector(".sft-jobs .filterbar").scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
     }
 
     function plainText(html) {
@@ -351,8 +380,6 @@
       if (state.q && !searchHaystack(job).includes(state.q.toLowerCase())) return false;
       return true;
     }
-
-    const CARD_VARIANTS = ["is-mint", "is-orange", "is-rosa", "", "is-apple", "is-dark"];
 
     function card(job, i) {
       const detailId = `sft-d${i}`;
