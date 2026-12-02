@@ -113,7 +113,10 @@
     .sft-jobs .description {
       font-size: 0.9rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; min-width: 0;
     }
-    .sft-jobs .description * { background-color: transparent !important; color: inherit !important; }
+    .sft-jobs .description * {
+      background-color: transparent !important; color: inherit !important;
+      max-width: 100% !important; box-sizing: border-box !important;
+    }
     /* Opened description floats below the card instead of pushing its own height, so a
        long description never forces every card in the same grid row to stretch to match. */
     .sft-jobs .description:not([hidden]) {
