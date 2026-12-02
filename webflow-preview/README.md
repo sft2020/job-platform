@@ -1,20 +1,20 @@
-# Webflow preview & embed
+# Webflow embed
 
-Two files here:
+- **`embed-snippet.html`** — paste this into a Webflow **Embed** element on
+  the `/jobs` page. **Once, ever.** It's intentionally tiny (an empty `<div>`
+  plus a `<script src>`) — it doesn't contain any page logic itself.
 
-- **`embed-snippet.html`** — the file to actually paste into a Webflow
-  **Embed** element on the `/jobs` page. Self-contained (CSS scoped under
-  `.sft-jobs`, element IDs prefixed `sft-...`) so it can't collide with the
-  rest of the site's styles, and fetches live data from
-  `raw.githubusercontent.com/sft2020/job-platform/main/data/public/jobs.json`
-  on every page load. See the main [README](../README.md) for the full setup.
+- **`embed.js`** — the actual page: styles, markup, filters, search, the
+  rotating CI card colors, everything. Loaded at runtime from jsDelivr's
+  GitHub CDN (`cdn.jsdelivr.net/gh/sft2020/job-platform@main/...`). CSS is
+  scoped under a `.sft-jobs` wrapper and element IDs are prefixed `sft-...`,
+  so it can't collide with the rest of the site's styles. Editing this file
+  and pushing to `main` updates the live Webflow page automatically (a
+  GitHub Action purges the CDN cache on every push to it) — see the main
+  [README](../README.md) for details. Nothing ever needs to be re-pasted into
+  Webflow again after the one-time setup.
 
-- **`index.html`** — the original design prototype used to validate the look
-  before building the embed: card layout, rotating CI background colors
-  (mint/orange/rosa/white/apple/dark green), company/location/work-mode
-  filters, live search, and the "offene Stellen" counter. It's a snapshot
-  demo (reads a local `jobs.json`, not wired to live data) matched to
-  startupsfortomorrow.de's actual fonts (Bricolage Grotesque + Inter),
-  colors, and component styles (pill buttons/tags, black outlines, logo).
-  Useful as a reference if the design ever needs revisiting, but it's
-  `embed-snippet.html` that actually goes live.
+- **`index.html`** — the original static design prototype used to validate
+  the look before building the live embed (reads a local `jobs.json`
+  snapshot, not wired to live data). Kept only as a design reference; it's
+  `embed.js` that actually goes live.

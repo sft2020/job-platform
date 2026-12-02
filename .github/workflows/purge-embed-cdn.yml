@@ -1,0 +1,15 @@
+name: Purge embed CDN cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "webflow-preview/embed.js"
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for embed.js
+        run: |
+          curl -fsSL "https://purge.jsdelivr.net/gh/sft2020/job-platform@main/webflow-preview/embed.js"

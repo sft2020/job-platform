@@ -8,10 +8,10 @@ on [www.startupsfortomorrow.de](https://www.startupsfortomorrow.de).
 
 - [x] Identify data sources for all 9 Inner Circle companies (Personio, Recruitee, manual)
 - [x] Sync script + GitHub Actions workflow (runs daily, publishes `data/public/jobs.json`)
-- [x] Design prototype validated against the real site's look, CSS-isolated for a Webflow Embed ([`webflow-preview/`](webflow-preview))
+- [x] Design built as a self-updating script (`webflow-preview/embed.js`) instead of static inline code
+- [x] Made the repo public (needed so `jobs.json`/`embed.js` are fetchable with no auth)
 - [x] Tested side by side with a page carrying its own colliding `.button`/`.tag`/`.card` styles — no bleed either way
-- [ ] Make this repo public (needed so `jobs.json` is fetchable with no auth)
-- [ ] Create the `/jobs` page in Webflow and paste in the Embed code
+- [ ] Create the `/jobs` page in Webflow and paste in the one-time bootstrap snippet
 - [ ] Confirm the first daily sync run actually updates `data/public/jobs.json`
 
 ## How it works
@@ -56,31 +56,42 @@ repo.
 GitHub → this repo → **Settings** → scroll to **Danger Zone** → **Change
 visibility** → **Make public**.
 
-### 2. Add the Embed to the `/jobs` page in Webflow
+### 2. Add the Embed to the `/jobs` page in Webflow — once, ever
 
 1. In Webflow Designer, create a new page at `/jobs` (Pages panel → Add page).
 2. Add an **Embed** element (anywhere in the page body) and paste in the
-   entire contents of [`webflow-preview/embed-snippet.html`](webflow-preview/embed-snippet.html).
+   entire contents of [`webflow-preview/embed-snippet.html`](webflow-preview/embed-snippet.html)
+   (just two lines: an empty `<div>` and a `<script src="...">`).
 3. Publish the site.
 
-That file is self-contained (style, markup and script together) and already
-points at:
-
-```
-https://raw.githubusercontent.com/sft2020/job-platform/main/data/public/jobs.json
-```
+That's the only manual step, ever. The snippet doesn't contain any of the
+actual page logic — it just loads
+[`webflow-preview/embed.js`](webflow-preview/embed.js) from jsDelivr's GitHub
+CDN, which builds the whole page (styles, markup, filters, search) at
+runtime. Any future change to `embed.js` in this repo goes out to the live
+Webflow page automatically — see below — with nothing to re-paste in
+Webflow.
 
 Its CSS is scoped under a `.sft-jobs` wrapper and its element IDs are
 prefixed (`sft-...`), so it can't collide with the rest of the site's
 styles or scripts — verified by embedding it next to a page that deliberately
 redefines `.button`/`.tag`/`.card` with clashing styles.
 
-### 3. Confirm the daily sync
+### 3. How changes reach the live site automatically
 
-The workflow runs automatically once a day (04:00 UTC) and needs no secrets —
-it just needs permission to push back to the repo, which the default
-`GITHUB_TOKEN` already has (`permissions: contents: write` in the workflow
-file). To trigger it immediately: Actions tab → "Sync jobs" → Run workflow.
+Two independent GitHub Actions workflows handle this, no human step needed:
+
+- **`sync-jobs.yml`** — runs daily, regenerates `data/public/jobs.json`, and
+  commits it. It's fetched fresh (≤5 min CDN cache) by `embed.js` on every
+  page load, so new/closed job postings show up automatically.
+- **`purge-embed-cdn.yml`** — runs on every push to `main` that touches
+  `webflow-preview/embed.js`, and tells jsDelivr to immediately drop its
+  cached copy. The next time anyone loads `/jobs`, they get the new version
+  of the script — typically within a minute of the push, not jsDelivr's
+  normal ~7-day cache window.
+
+In short: edit `embed.js` (design tweaks, new filters, copy changes, bug
+fixes), push to `main`, done. The Webflow page updates itself.
 
 ## Local development
 
@@ -103,13 +114,15 @@ npm run sync
   `data/manual-jobs.json`.
 - **Removing a company**: delete its entry from `config/companies.json`
   (and from `data/manual-jobs.json` if present), and from the `ROSTER` array
-  near the top of `webflow-preview/embed-snippet.html`'s script. On the next
-  sync its jobs disappear from `jobs.json` automatically.
+  near the top of `webflow-preview/embed.js`. On the next sync its jobs
+  disappear from `jobs.json` automatically.
 
 Adding a new company to `config/companies.json` or `data/manual-jobs.json`
 also needs the same entry added to the `ROSTER` array in
-`webflow-preview/embed-snippet.html`, so it shows up in the Startup filter
-and the overview list even before/without any open roles.
+`webflow-preview/embed.js`, so it shows up in the Startup filter and the
+overview list even before/without any open roles. Pushing that change to
+`main` updates the live page automatically (see above) — nothing to do in
+Webflow.
 
 ## Known limitations
 
@@ -120,3 +133,8 @@ and the overview list even before/without any open roles.
   file for a few minutes after a push. Fine for a once-a-day sync; if the
   cadence ever needs to go much faster, move the file to a proper static
   host (e.g. GitHub Pages or Cloudflare Pages) instead.
+- `embed.js` is loaded via jsDelivr's GitHub CDN rather than
+  `raw.githubusercontent.com` because GitHub serves raw files as
+  `text/plain` with `X-Content-Type-Options: nosniff`, which makes Chrome
+  refuse to execute them as a `<script src>` — jsDelivr serves the correct
+  `application/javascript` content type.
