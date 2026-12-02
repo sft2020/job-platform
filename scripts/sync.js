@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { fetchPersonioJobs } from "../src/fetchers/personio.js";
 import { fetchRecruiteeJobs } from "../src/fetchers/recruitee.js";
 import { fetchManualJobs } from "../src/fetchers/manual.js";
+import { fetchJoinJobs } from "../src/fetchers/join.js";
 
 const COMPANIES_PATH = fileURLToPath(new URL("../config/companies.json", import.meta.url));
 const OUTPUT_PATH = fileURLToPath(new URL("../data/public/jobs.json", import.meta.url));
@@ -11,6 +12,7 @@ const FETCHERS = {
   personio: fetchPersonioJobs,
   recruitee: fetchRecruiteeJobs,
   manual: fetchManualJobs,
+  join: fetchJoinJobs,
 };
 
 async function collectJobs(companies) {

@@ -221,7 +221,10 @@
     { slug: "happybrush", name: "happybrush" }, { slug: "junglueck", name: "Junglück" },
     { slug: "vetain", name: "Vetain" }, { slug: "got-bag", name: "got bag" },
     { slug: "the-female-company", name: "The Female Company" }, { slug: "everdrop", name: "everdrop" },
-    { slug: "djoon", name: "djoon" }, { slug: "wiwin", name: "WIWIN" }, { slug: "vidar", name: "VIDAR" }
+    { slug: "djoon", name: "djoon" }, { slug: "wiwin", name: "WIWIN" }, { slug: "vidar", name: "VIDAR" },
+    { slug: "founders-bay", name: "Founders Bay" }, { slug: "project-bay", name: "Project Bay" },
+    { slug: "critical-friends", name: "Critical Friends" }, { slug: "loewenzahn-organics", name: "Löwenzahn Organics" },
+    { slug: "panelretter", name: "Panelretter" }, { slug: "saendorn", name: "saendorn" }
   ];
 
   function employmentLabel(code) {

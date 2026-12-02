@@ -49,5 +49,37 @@
     "slug": "vidar",
     "name": "VIDAR",
     "type": "manual"
+  },
+  {
+    "slug": "founders-bay",
+    "name": "Founders Bay",
+    "type": "join",
+    "feedUrl": "https://join.com/companies/founders-bay"
+  },
+  {
+    "slug": "project-bay",
+    "name": "Project Bay",
+    "type": "join",
+    "feedUrl": "https://join.com/companies/projectbay"
+  },
+  {
+    "slug": "critical-friends",
+    "name": "Critical Friends",
+    "type": "manual"
+  },
+  {
+    "slug": "loewenzahn-organics",
+    "name": "Löwenzahn Organics",
+    "type": "manual"
+  },
+  {
+    "slug": "panelretter",
+    "name": "Panelretter",
+    "type": "manual"
+  },
+  {
+    "slug": "saendorn",
+    "name": "saendorn",
+    "type": "manual"
   }
 ]

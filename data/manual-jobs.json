@@ -30,5 +30,56 @@
     }
   ],
   "wiwin": [],
-  "vidar": []
+  "vidar": [],
+  "critical-friends": [
+    {
+      "id": "marketing-sales-manager",
+      "title": "Marketing & Sales Manager*in (m/w/d)",
+      "employmentType": "Festanstellung (28 Std./Woche)",
+      "applyUrl": "https://www.critical-friends.org/jobs"
+    }
+  ],
+  "loewenzahn-organics": [
+    {
+      "id": "customer-care-representative",
+      "title": "Customer Care Representative (m/w/d)",
+      "location": "Mainz",
+      "employmentType": "Vollzeit oder Teilzeit",
+      "workMode": "Hybrid",
+      "applyUrl": "https://loewenzahnorganics.com/pages/karriere"
+    },
+    {
+      "id": "junior-performance-marketing-specialist",
+      "title": "(Junior) Performance Marketing Specialist (m/w/d)",
+      "location": "Mainz",
+      "employmentType": "Vollzeit oder Teilzeit",
+      "workMode": "Hybrid",
+      "applyUrl": "https://loewenzahnorganics.com/pages/karriere"
+    },
+    {
+      "id": "junior-content-seo-geo-specialist",
+      "title": "(Junior) Content & SEO/GEO Specialist (m/w/d)",
+      "location": "Mainz",
+      "employmentType": "Vollzeit oder Teilzeit",
+      "workMode": "Hybrid",
+      "applyUrl": "https://loewenzahnorganics.com/pages/karriere"
+    },
+    {
+      "id": "junior-sales-account-manager",
+      "title": "(Junior) Sales & Account Manager:in (m/w/d)",
+      "location": "Mainz",
+      "employmentType": "Vollzeit oder Teilzeit",
+      "workMode": "Hybrid",
+      "applyUrl": "https://loewenzahnorganics.com/pages/karriere"
+    }
+  ],
+  "panelretter": [
+    {
+      "id": "werkstudent-social-media-marketing",
+      "title": "Werkstudent*in im Bereich Social Media Marketing",
+      "employmentType": "Werkstudent",
+      "applyUrl": "https://panelretter.de/pages/wir-suchen-dich"
+    }
+  ],
+  "saendorn": []
 }

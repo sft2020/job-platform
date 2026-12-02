@@ -1,12 +1,14 @@
 # Startups for Tomorrow – Job Platform Sync
 
-Pulls open job postings from the Startups for Tomorrow **Inner Circle** member
-companies and makes them show up, live and auto-updating, on a `/jobs` page
-on [www.startupsfortomorrow.de](https://www.startupsfortomorrow.de).
+Pulls open job postings from Startups for Tomorrow's **Inner Circle** and
+**Netzwerkmitglieder** ("Der erweiterte Kreis") member companies and makes
+them show up, live and auto-updating, on a `/jobs` page on
+[www.startupsfortomorrow.de](https://www.startupsfortomorrow.de).
 
 ## Status / next steps
 
 - [x] Identify data sources for all 9 Inner Circle companies (Personio, Recruitee, manual)
+- [x] Identify data sources for the Netzwerkmitglieder companies (join.com, manual)
 - [x] Sync script + GitHub Actions workflow (runs daily, publishes `data/public/jobs.json`)
 - [x] Design built as a self-updating script (`webflow-preview/embed-core.js`), fetched fresh on every page load — nothing to re-paste in Webflow for future changes
 - [x] Made the repo public (needed so `jobs.json`/`embed-core.js` are fetchable with no auth)
@@ -28,10 +30,16 @@ which:
      filtered out — they aren't real open roles.
    - **Recruitee** companies: the public `/api/offers/` endpoint (`everdrop`),
      including its `remote`/`hybrid` flags.
+   - **join.com** companies: `join.com/companies/{slug}` embeds its job list
+     as JSON in a `__NEXT_DATA__` script tag (no real API needed);
+     `founders-bay` and `project-bay` use this. Each job's full description
+     needs one further fetch of its own `join.com/companies/{slug}/{id}`
+     page, which embeds the same way.
    - **manual** companies: hand-maintained entries in
      [`data/manual-jobs.json`](data/manual-jobs.json) (`djoon`, `wiwin`,
-     `vidar` — these have no public job-feed API today; their career pages
-     just list roles as plain text).
+     `vidar`, `critical-friends`, `loewenzahn-organics`, `panelretter`,
+     `saendorn` — these have no public job-feed API today; their career
+     pages just list roles as plain text).
 3. Normalizes all of the above into one common shape and writes it to
    [`data/public/jobs.json`](data/public/jobs.json), which the workflow
    commits back to the repo.
@@ -39,8 +47,13 @@ which:
    file straight from GitHub on every page load — no database, no backend,
    no Webflow CMS involved.
 
-**Excluded on request:** `hey circle` (left out deliberately) and `oyess`
-(has no careers page at all).
+**Excluded on request:** `hey circle` (left out deliberately), `oyess` (no
+careers page at all), and `kloster-kitchen` (left out deliberately - its
+feed was found but excluded on request before it was added). Also excluded:
+`adventsome`, `fairster`, `fitundfroehlich`, `leichter-leben`, `msm.tax`,
+`packundsatt`, `schokoschatz`, `thesoapi`, and `startnext` — all Netzwerk-
+mitglieder with no careers page found on their site (`startnext` blocks
+automated requests, so this one is unconfirmed rather than certain).
 
 ## One-time setup
 
@@ -118,6 +131,10 @@ npm run sync
   for a request or iframe `src` to `*.jobs.personio.de` / `*.jobs.personio.com`
   — the feed is the same host with `/xml` appended. For Recruitee, look for
   `*.recruitee.com` and append `/api/offers/`.
+- **join.com company**: add an entry with `"type": "join"` and
+  `"feedUrl": "https://join.com/companies/{their-slug}"` (found in a
+  "powered by join.com" link, or by searching `site:join.com "company
+  name"`).
 - **Company with no feed**: add it to `config/companies.json` with
   `"type": "manual"`, then maintain its open roles by hand in
   `data/manual-jobs.json`.
@@ -135,9 +152,18 @@ Webflow.
 
 ## Known limitations
 
-- `djoon`, `wiwin`, and `vidar` are not actually auto-crawled — the "manual"
-  source is a maintained JSON file, by design, since none of the three expose
-  a structured feed today.
+- The "manual" companies (`djoon`, `wiwin`, `vidar`, `critical-friends`,
+  `loewenzahn-organics`, `panelretter`, `saendorn`) are not actually
+  auto-crawled — it's a maintained JSON file, by design, since none of them
+  expose a structured feed today.
+- `startnext` (a Netzwerkmitglied) blocks automated requests entirely, so
+  whether it has a careers page at all is unconfirmed rather than ruled
+  out - worth a manual look if it should be included.
+- The join.com fetcher makes one request per job (to get its full
+  description) in addition to the one request for the company's job list,
+  so a join.com company with many open roles means proportionally more
+  requests during sync. Not an issue at today's scale (1-2 jobs per
+  company).
 - `jobs.json` and `embed-core.js` are both served via
   `raw.githubusercontent.com`, which can cache a file for a few minutes
   after a push. Fine for daily job updates and for iterating on the page;
