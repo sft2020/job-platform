@@ -1,0 +1,348 @@
+<style>
+  /* Scoped to .sft-jobs so nothing here can leak into, or be overridden by,
+     the rest of the Webflow site's global styles (which already define its
+     own .button/.tag/.card-like classes). */
+  .sft-jobs {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --ink-soft: #666;
+    --border: #000;
+    --tag-bg: #eee;
+    --tag-ink: #000;
+    --mint: #46e5a9;
+    --lachs: #f15104;
+    --lachs-light: #ebbebe;
+    --apple: #a4f246;
+    --green-dark: #00624f;
+    --apply-bg: #000;
+    --apply-ink: #fff;
+    background: var(--bg); color: var(--ink);
+    font-family: "Inter", Verdana, sans-serif;
+    color-scheme: light;
+  }
+  .sft-jobs, .sft-jobs * { box-sizing: border-box; }
+  .sft-jobs h1, .sft-jobs h2, .sft-jobs h3 {
+    font-family: "Bricolage Grotesque", Georgia, sans-serif; font-weight: 500; line-height: 1; margin: 0;
+  }
+  .sft-jobs a { color: inherit; }
+
+  .sft-jobs .wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  .sft-jobs .brandbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+  .sft-jobs .brandbar svg { height: 2.1rem; width: auto; color: var(--ink); flex-shrink: 0; }
+
+  .sft-jobs header.hero { margin-bottom: 2.5rem; }
+  .sft-jobs h1.title { font-size: clamp(2.2rem, 1.3rem + 4vw, 4rem); text-wrap: balance; }
+  .sft-jobs h1.title .count { font-variant-numeric: tabular-nums; }
+  .sft-jobs .sub { color: var(--ink-soft); max-width: 58ch; margin: 1rem 0 0; line-height: 1.5; font-size: 1.05rem; }
+
+  .sft-jobs .filterbar {
+    background: var(--surface); color: var(--ink); border: 2px solid var(--border); border-radius: 1.5rem;
+    padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem;
+  }
+  .sft-jobs .filterbar .search {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--tag-bg);
+    color: inherit; font: inherit; font-size: 0.95rem; padding-bottom: 0.6rem; min-width: 0;
+  }
+  .sft-jobs .filterbar .search::placeholder { color: var(--ink-soft); }
+  .sft-jobs .filterbar .search:focus { outline: none; }
+  .sft-jobs .filter-row { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+  .sft-jobs .filter-row .label {
+    flex: 0 0 auto; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--ink-soft); font-weight: 600; width: 3.2rem;
+  }
+  .sft-jobs .scrollrow {
+    flex: 1 1 auto; min-width: 0; display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding: 0.1rem;
+  }
+  .sft-jobs .scrollrow::-webkit-scrollbar { display: none; }
+  .sft-jobs .chip {
+    flex: 0 0 auto; border: 1px solid var(--border); border-radius: 4rem; padding: 0.4rem 0.9rem;
+    background: var(--tag-bg); color: var(--ink); font: inherit; font-size: 0.82rem;
+    text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; white-space: nowrap;
+  }
+  .sft-jobs .chip[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #000; font-weight: 600; }
+  .sft-jobs .chip .n { opacity: 0.65; margin-left: 0.35rem; font-variant-numeric: tabular-nums; }
+
+  .sft-jobs .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+
+  .sft-jobs .card {
+    background: var(--surface); border: 2px solid var(--border); border-radius: 1.5rem;
+    padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0;
+  }
+  .sft-jobs .card.is-mint { background: var(--mint); }
+  .sft-jobs .card.is-rosa { background: var(--lachs-light); }
+  .sft-jobs .card.is-apple { background: var(--apple); }
+  .sft-jobs .card.is-orange { background: var(--lachs); }
+  .sft-jobs .card.is-dark { background: var(--green-dark); color: var(--mint); }
+  .sft-jobs .card.is-dark .company { color: var(--mint); opacity: 0.85; }
+  .sft-jobs .card.is-dark .detail-toggle { color: var(--mint); }
+  .sft-jobs .card.is-dark .description { color: var(--mint); border-top-color: var(--mint); }
+  .sft-jobs .card.is-dark a.apply { background: var(--mint); color: #000; border-color: var(--mint); }
+  .sft-jobs .card .company {
+    text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.75rem; font-weight: 600; color: var(--ink);
+  }
+  .sft-jobs .card h3 { font-size: 1.25rem; font-weight: 500; }
+  .sft-jobs .tagrow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sft-jobs .tag {
+    border: 1px solid var(--border); background: var(--tag-bg); color: var(--tag-ink); border-radius: 4rem;
+    padding: 0.25rem 0.75rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.02em; font-weight: 600;
+  }
+  .sft-jobs .tag.is-type { background: #000; color: #fff; border-color: #000; }
+  .sft-jobs .card.is-dark .tag.is-type { background: var(--mint); color: #000; border-color: var(--mint); }
+
+  .sft-jobs .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; flex-wrap: wrap; }
+  .sft-jobs .detail-toggle {
+    background: none; border: none; color: var(--ink); font: inherit; font-size: 0.82rem;
+    font-weight: 600; cursor: pointer; padding: 0.2rem 0; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .sft-jobs a.apply {
+    background: var(--apply-bg); color: var(--apply-ink); text-decoration: none; text-transform: uppercase;
+    font-weight: 600; letter-spacing: 0.02em; font-size: 0.78rem; padding: 0.7rem 1.3rem; border-radius: 3rem;
+    white-space: nowrap; border: 1px solid var(--apply-bg);
+  }
+  .sft-jobs a.apply:hover { background: var(--mint); color: #000; border-color: var(--mint); }
+
+  .sft-jobs .description {
+    font-size: 0.9rem; line-height: 1.6; color: var(--ink); border-top: 1px solid var(--border);
+    padding-top: 0.7rem; margin-top: 0.1rem; overflow-wrap: anywhere; min-width: 0;
+  }
+  .sft-jobs .description, .sft-jobs .description * { background-color: transparent !important; color: inherit !important; }
+  .sft-jobs .description ul { padding-left: 1.2rem; }
+  .sft-jobs .description h3 { font-family: inherit; font-size: 0.92rem; font-weight: 700; margin: 0.8rem 0 0.2rem; }
+  .sft-jobs .description h3:first-child { margin-top: 0; }
+  .sft-jobs .description img, .sft-jobs .description table, .sft-jobs .description iframe { max-width: 100%; }
+  .sft-jobs .description table { display: block; overflow-x: auto; }
+
+  .sft-jobs .empty {
+    text-align: center; color: var(--ink-soft); padding: 3rem 1rem; border: 2px dashed var(--border);
+    border-radius: 1.5rem; font-size: 0.95rem; grid-column: 1 / -1;
+  }
+
+  .sft-jobs .roster { margin-top: 3.5rem; }
+  .sft-jobs .roster h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+  .sft-jobs .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.6rem; }
+  .sft-jobs .roster-item {
+    border: 2px solid var(--border); border-radius: 1rem; padding: 0.7rem 0.9rem; font-size: 0.84rem;
+    display: flex; justify-content: space-between; gap: 0.6rem; color: var(--ink-soft); background: var(--surface);
+  }
+  .sft-jobs .roster-item b { color: var(--ink); font-weight: 600; }
+
+  .sft-jobs footer.sft-foot {
+    margin-top: 3.5rem; background: var(--green-dark); color: var(--mint); border-radius: 1.5rem;
+    padding: 1.6rem 1.8rem; outline: 2px solid #000; outline-offset: -1px;
+  }
+  .sft-jobs footer.sft-foot p { margin: 0; font-size: 0.85rem; line-height: 1.6; max-width: 65ch; }
+  .sft-jobs footer.sft-foot p.disclaimer {
+    margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid rgba(70, 229, 169, 0.3); opacity: 0.85;
+  }
+  .sft-jobs footer.sft-foot code { background: rgba(0,0,0,0.25); padding: 0.1rem 0.35rem; border-radius: 0.3rem; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+
+<div class="sft-jobs">
+  <div class="wrap">
+    <div class="brandbar">
+      <svg viewBox="0 0 444 100" fill="none" aria-hidden="true" role="img">
+        <path d="M18.6634 42.2544C15.9943 42.2544 13.6126 41.9875 11.5183 41.4537C9.42408 40.9609 7.63782 40.1807 6.15953 39.113C4.72231 38.0043 3.61359 36.6697 2.83338 35.1093C2.05318 33.5079 1.64254 31.6395 1.60148 29.5042L8.50016 27.4715C8.45909 29.4426 8.86973 31.0851 9.73206 32.3991C10.5944 33.6721 11.8263 34.6166 13.4278 35.2325C15.0703 35.8485 16.9387 36.1565 19.033 36.1565C21.0451 36.1565 22.7287 35.9101 24.0838 35.4173C25.4799 34.9245 26.5271 34.2675 27.2251 33.4463C27.9232 32.5839 28.2723 31.6189 28.2723 30.5513C28.2723 29.3604 27.8411 28.416 26.9788 27.7179C26.1164 26.9788 24.9461 26.3833 23.4678 25.9316C22.0306 25.4389 20.3881 24.9872 18.5402 24.5765C16.5281 24.1248 14.557 23.6321 12.627 23.0982C10.7381 22.5644 9.01345 21.8458 7.45303 20.9424C5.89262 20.039 4.64018 18.8892 3.69572 17.4931C2.79232 16.0558 2.34062 14.2491 2.34062 12.0727C2.34062 9.60887 2.95658 7.4941 4.18848 5.72836C5.42039 3.92157 7.20665 2.52541 9.54728 1.53989C11.929 0.513295 14.7623 0 18.0474 0C21.2915 0 24.1248 0.492762 26.5476 1.47829C28.9703 2.42275 30.8593 3.81891 32.2144 5.66677C33.5695 7.51463 34.2881 9.691 34.3702 12.1959L27.2867 14.1669C27.2867 12.8118 27.0609 11.6415 26.6092 10.656C26.1985 9.6294 25.5826 8.7876 24.7613 8.13058C23.94 7.4325 22.9545 6.91921 21.8047 6.5907C20.696 6.26219 19.4231 6.09794 17.9858 6.09794C16.3022 6.09794 14.8239 6.32379 13.551 6.77549C12.3191 7.22718 11.3746 7.86367 10.7176 8.68494C10.0606 9.46515 9.73206 10.3891 9.73206 11.4567C9.73206 12.7708 10.2248 13.8179 11.2103 14.5981C12.1959 15.3783 13.4894 16.0148 15.0909 16.5075C16.7334 16.9592 18.5197 17.4109 20.4496 17.8626C22.2154 18.2322 23.9811 18.6839 25.7468 19.2177C27.5536 19.7516 29.2167 20.4496 30.7361 21.312C32.2554 22.1743 33.4668 23.3446 34.3702 24.8229C35.3147 26.2601 35.7869 28.0875 35.7869 30.3049C35.7869 32.6866 35.1504 34.7808 33.8774 36.5876C32.6045 38.3944 30.695 39.7906 28.1491 40.7761C25.6031 41.7616 22.4412 42.2544 18.6634 42.2544Z" fill="currentColor"/>
+        <path d="M51.472 41.4537V0.80074H59.2946V41.4537H51.472ZM39.3994 7.39144V0.80074H71.4289V7.39144H39.3994Z" fill="currentColor"/>
+        <path d="M70.018 41.4537L84.0617 0.80074H95.4569L109.501 41.4537H101L90.2213 7.02187H89.3589L78.4566 41.4537H70.018ZM77.471 33.0767V27.5947H103.095V33.0767H77.471Z" fill="currentColor"/>
+        <path d="M115.574 41.4537V0.80074H131.28C133.416 0.80074 135.366 0.985526 137.132 1.3551C138.939 1.68361 140.52 2.17637 141.875 2.83338C143.271 3.4904 144.441 4.31167 145.386 5.2972C146.33 6.24166 147.049 7.35038 147.541 8.62334C148.034 9.85525 148.281 11.2309 148.281 12.7502C148.281 14.1875 148.055 15.5015 147.603 16.6923C147.151 17.8421 146.474 18.8482 145.57 19.7105C144.708 20.5728 143.599 21.2914 142.244 21.8663C140.93 22.4002 139.39 22.7903 137.625 23.0366V23.8374C139.514 24.0838 141.053 24.556 142.244 25.2541C143.476 25.9522 144.462 26.9172 145.201 28.1491C145.94 29.381 146.576 30.9619 147.11 32.8919L149.574 41.4537H141.012L139.103 33.5694C138.733 31.9269 138.158 30.6129 137.378 29.6274C136.639 28.6418 135.695 27.9437 134.545 27.5331C133.395 27.1225 131.999 26.9172 130.356 26.9172H123.335V41.4537H115.574ZM123.335 20.9424H130.726C133.806 20.9424 136.146 20.3675 137.748 19.2177C139.39 18.068 140.212 16.3022 140.212 13.9205C140.212 11.5389 139.431 9.77313 137.871 8.62334C136.352 7.47356 134.011 6.89867 130.849 6.89867H123.335V20.9424Z" fill="currentColor"/>
+        <path d="M164.978 41.4537V0.80074H172.801V41.4537H164.978ZM152.906 7.39144V0.80074H184.935V7.39144H152.906Z" fill="currentColor"/>
+        <path d="M208.557 42.2544C206.175 42.2544 204.019 42.008 202.089 41.5152C200.201 41.0225 198.537 40.3039 197.1 39.3594C195.704 38.415 194.534 37.2652 193.589 35.9101C192.645 34.555 191.926 33.0151 191.433 31.2904C190.982 29.5658 190.756 27.6974 190.756 25.6852V0.80074H198.578V25.3773C198.578 27.6358 198.948 29.5042 199.687 30.9824C200.426 32.4197 201.535 33.5079 203.013 34.247C204.492 34.9451 206.34 35.2941 208.557 35.2941C210.815 35.2941 212.663 34.9451 214.101 34.247C215.579 33.5489 216.688 32.4607 217.427 30.9824C218.166 29.5042 218.535 27.6358 218.535 25.3773V0.80074H226.296V25.6852C226.296 30.9414 224.798 35.0272 221.8 37.9427C218.843 40.8172 214.429 42.2544 208.557 42.2544Z" fill="currentColor"/>
+        <path d="M240.749 29.6274V23.4062H250.296C253.581 23.4062 256.024 22.7697 257.626 21.4968C259.268 20.1827 260.09 18.0269 260.09 15.0293C260.09 12.3601 259.33 10.348 257.811 8.99292C256.291 7.63782 253.951 6.96027 250.789 6.96027H240.749V0.80074H250.974C253.602 0.80074 255.963 1.10872 258.057 1.72467C260.151 2.34062 261.937 3.24402 263.416 4.43486C264.894 5.62571 266.023 7.14506 266.804 8.99292C267.584 10.7997 267.974 12.894 267.974 15.2756C267.974 18.3965 267.255 21.0245 265.818 23.1598C264.422 25.2951 262.328 26.9172 259.535 28.0259C256.784 29.0935 253.355 29.6274 249.249 29.6274H240.749ZM235.636 41.4537V0.80074H243.397V41.4537H235.636Z" fill="currentColor"/>
+        <path d="M290.248 42.2544C287.579 42.2544 285.197 41.9875 283.103 41.4537C281.009 40.9609 279.223 40.1807 277.744 39.113C276.307 38.0043 275.198 36.6697 274.418 35.1093C273.638 33.5079 273.227 31.6395 273.186 29.5042L280.085 27.4715C280.044 29.4426 280.455 31.0851 281.317 32.3991C282.179 33.6721 283.411 34.6166 285.013 35.2325C286.655 35.8485 288.524 36.1565 290.618 36.1565C292.63 36.1565 294.314 35.9101 295.669 35.4173C297.065 34.9245 298.112 34.2675 298.81 33.4463C299.508 32.5839 299.857 31.6189 299.857 30.5513C299.857 29.3604 299.426 28.416 298.564 27.7179C297.701 26.9788 296.531 26.3833 295.053 25.9316C293.615 25.4389 291.973 24.9872 290.125 24.5765C288.113 24.1248 286.142 23.6321 284.212 23.0982C282.323 22.5644 280.598 21.8458 279.038 20.9424C277.477 20.039 276.225 18.8892 275.281 17.4931C274.377 16.0558 273.925 14.2491 273.925 12.0727C273.925 9.60887 274.541 7.4941 275.773 5.72836C277.005 3.92157 278.792 2.52541 281.132 1.53989C283.514 0.513295 286.347 0 289.632 0C292.876 0 295.71 0.492762 298.132 1.47829C300.555 2.42275 302.444 3.81891 303.799 5.66677C305.154 7.51463 305.873 9.691 305.955 12.1959L298.872 14.1669C298.872 12.8118 298.646 11.6415 298.194 10.656C297.783 9.6294 297.167 8.7876 296.346 8.13058C295.525 7.4325 294.539 6.91921 293.39 6.5907C292.281 6.26219 291.008 6.09794 289.571 6.09794C287.887 6.09794 286.409 6.32379 285.136 6.77549C283.904 7.22718 282.959 7.86367 282.302 8.68494C281.645 9.46515 281.317 10.3891 281.317 11.4567C281.317 12.7708 281.81 13.8179 282.795 14.5981C283.781 15.3783 285.074 16.0148 286.676 16.5075C288.318 16.9592 290.104 17.4109 292.034 17.8626C293.8 18.2322 295.566 18.6839 297.332 19.2177C299.138 19.7516 300.802 20.4496 302.321 21.312C303.84 22.1743 305.052 23.3446 305.955 24.8229C306.899 26.2601 307.372 28.0875 307.372 30.3049C307.372 32.6866 306.735 34.7808 305.462 36.5876C304.189 38.3944 302.28 39.7906 299.734 40.7761C297.188 41.7616 294.026 42.2544 290.248 42.2544Z" fill="currentColor"/>
+        <path d="M329.653 41.4537V0.80074H337.414V41.4537H329.653ZM333.164 25.5005V19.033H356.755V25.5005H333.164ZM333.164 7.51463V0.80074H359.219V7.51463H333.164Z" fill="currentColor"/>
+        <path d="M382.329 42.2544C379.373 42.2544 376.745 41.7822 374.445 40.8377C372.146 39.8932 370.175 38.5381 368.532 36.7724C366.931 34.9656 365.699 32.7687 364.836 30.1817C363.974 27.5947 363.543 24.6381 363.543 21.312C363.543 16.5075 364.364 12.5449 366.007 9.42408C367.649 6.26219 369.908 3.90104 372.782 2.34062C375.657 0.780207 378.921 0 382.576 0C385.409 0 387.976 0.472231 390.275 1.41669C392.575 2.32009 394.525 3.67519 396.127 5.48198C397.769 7.24772 399.042 9.46515 399.946 12.1343C400.849 14.7623 401.301 17.7805 401.301 21.1888C401.301 24.5971 400.849 27.6152 399.946 30.2433C399.083 32.8303 397.831 35.0272 396.188 36.834C394.546 38.5997 392.554 39.9548 390.214 40.8993C387.914 41.8027 385.286 42.2544 382.329 42.2544ZM382.514 35.9717C384.855 35.9717 386.805 35.4173 388.366 34.3086C389.967 33.1588 391.179 31.5163 392 29.381C392.862 27.2457 393.293 24.6381 393.293 21.5584C393.293 18.3965 392.862 15.6863 392 13.4278C391.138 11.1693 389.885 9.46515 388.243 8.31537C386.641 7.12453 384.67 6.5291 382.329 6.5291C380.112 6.5291 378.182 7.10399 376.539 8.25377C374.938 9.36249 373.706 11.0256 372.844 13.243C371.981 15.4194 371.55 18.0885 371.55 21.2504C371.55 23.6321 371.797 25.7468 372.289 27.5947C372.782 29.4015 373.48 30.9209 374.384 32.1528C375.328 33.3847 376.478 34.3291 377.833 34.9861C379.229 35.6432 380.79 35.9717 382.514 35.9717Z" fill="currentColor"/>
+        <path d="M409.354 41.4537V0.80074H425.061C427.196 0.80074 429.147 0.985526 430.913 1.3551C432.719 1.68361 434.3 2.17637 435.656 2.83338C437.052 3.4904 438.222 4.31167 439.166 5.2972C440.111 6.24166 440.83 7.35038 441.322 8.62334C441.815 9.85525 442.061 11.2309 442.061 12.7502C442.061 14.1875 441.836 15.5015 441.384 16.6923C440.932 17.8421 440.255 18.8482 439.351 19.7105C438.489 20.5728 437.38 21.2914 436.025 21.8663C434.711 22.4002 433.171 22.7903 431.405 23.0366V23.8374C433.294 24.0838 434.834 24.556 436.025 25.2541C437.257 25.9522 438.243 26.9172 438.982 28.1491C439.721 29.381 440.357 30.9619 440.891 32.8919L443.355 41.4537H434.793L432.884 33.5694C432.514 31.9269 431.939 30.6129 431.159 29.6274C430.42 28.6418 429.475 27.9437 428.326 27.5331C427.176 27.1225 425.78 26.9172 424.137 26.9172H417.115V41.4537H409.354ZM417.115 20.9424H424.507C427.587 20.9424 429.927 20.3675 431.529 19.2177C433.171 18.068 433.992 16.3022 433.992 13.9205C433.992 11.5389 433.212 9.77313 431.652 8.62334C430.132 7.47356 427.792 6.89867 424.63 6.89867H417.115V20.9424Z" fill="currentColor"/>
+        <path d="M12.0727 99.1993V58.5464H19.8953V99.1993H12.0727ZM0 65.137V58.5464H32.0296V65.137H0Z" fill="currentColor"/>
+        <path d="M53.9614 100C51.0048 100 48.3767 99.5278 46.0771 98.5833C43.7776 97.6388 41.8065 96.2837 40.164 94.518C38.5625 92.7112 37.3306 90.5143 36.4683 87.9273C35.6059 85.3403 35.1748 82.3837 35.1748 79.0576C35.1748 74.2532 35.9961 70.2905 37.6386 67.1697C39.2811 64.0078 41.5396 61.6466 44.4141 60.0862C47.2885 58.5258 50.5531 57.7456 54.2077 57.7456C57.0411 57.7456 59.6076 58.2178 61.9071 59.1623C64.2067 60.0657 66.1572 61.4208 67.7587 63.2276C69.4012 64.9933 70.6742 67.2108 71.5776 69.8799C72.481 72.508 72.9327 75.5261 72.9327 78.9344C72.9327 82.3427 72.481 85.3608 71.5776 87.9889C70.7153 90.5759 69.4628 92.7728 67.8203 94.5796C66.1778 96.3453 64.1862 97.7004 61.8456 98.6449C59.546 99.5483 56.9179 100 53.9614 100ZM54.1461 93.7173C56.4868 93.7173 58.4373 93.1629 59.9977 92.0542C61.5992 90.9044 62.8106 89.2619 63.6318 87.1266C64.4942 84.9913 64.9253 82.3837 64.9253 79.304C64.9253 76.1421 64.4942 73.4319 63.6318 71.1734C62.7695 68.9149 61.517 67.2108 59.8745 66.061C58.273 64.8701 56.302 64.2747 53.9614 64.2747C51.7439 64.2747 49.8139 64.8496 48.1714 65.9994C46.5699 67.1081 45.338 68.7712 44.4757 70.9886C43.6133 73.165 43.1822 75.8341 43.1822 78.996C43.1822 81.3777 43.4286 83.4925 43.9213 85.3403C44.4141 87.1471 45.1122 88.6665 46.0156 89.8984C46.96 91.1303 48.1098 92.0747 49.4649 92.7318C50.8611 93.3888 52.4215 93.7173 54.1461 93.7173Z" fill="currentColor"/>
+        <path d="M80.9863 99.1993V58.5464H92.751L104.824 90.5143H105.132L117.02 58.5464H128.292V99.1993H120.9L121.393 66.4306H120.777L107.903 99.1993H101.128L88.4393 66.4306H87.8234L88.3161 99.1993H80.9863Z" fill="currentColor"/>
+        <path d="M155.136 100C152.18 100 149.552 99.5278 147.252 98.5833C144.953 97.6388 142.982 96.2837 141.339 94.518C139.738 92.7112 138.506 90.5143 137.643 87.9273C136.781 85.3403 136.35 82.3837 136.35 79.0576C136.35 74.2532 137.171 70.2905 138.814 67.1697C140.456 64.0078 142.715 61.6466 145.589 60.0862C148.464 58.5258 151.728 57.7456 155.383 57.7456C158.216 57.7456 160.783 58.2178 163.082 59.1623C165.382 60.0657 167.332 61.4208 168.934 63.2276C170.576 64.9933 171.849 67.2108 172.753 69.8799C173.656 72.508 174.108 75.5261 174.108 78.9344C174.108 82.3427 173.656 85.3608 172.753 87.9889C171.89 90.5759 170.638 92.7728 168.995 94.5796C167.353 96.3453 165.361 97.7004 163.021 98.6449C160.721 99.5483 158.093 100 155.136 100ZM155.321 93.7173C157.662 93.7173 159.612 93.1629 161.173 92.0542C162.774 90.9044 163.986 89.2619 164.807 87.1266C165.669 84.9913 166.1 82.3837 166.1 79.304C166.1 76.1421 165.669 73.4319 164.807 71.1734C163.945 68.9149 162.692 67.2108 161.05 66.061C159.448 64.8701 157.477 64.2747 155.136 64.2747C152.919 64.2747 150.989 64.8496 149.347 65.9994C147.745 67.1081 146.513 68.7712 145.651 70.9886C144.788 73.165 144.357 75.8341 144.357 78.996C144.357 81.3777 144.604 83.4925 145.096 85.3403C145.589 87.1471 146.287 88.6665 147.191 89.8984C148.135 91.1303 149.285 92.0747 150.64 92.7318C152.036 93.3888 153.597 93.7173 155.321 93.7173Z" fill="currentColor"/>
+        <path d="M182.161 99.1993V58.5464H197.868C200.004 58.5464 201.954 58.7311 203.72 59.1007C205.527 59.4292 207.108 59.922 208.463 60.579C209.859 61.236 211.029 62.0573 211.974 63.0428C212.918 63.9873 213.637 65.096 214.129 66.369C214.622 67.6009 214.869 68.9765 214.869 70.4958C214.869 71.9331 214.643 73.2471 214.191 74.4379C213.739 75.5877 213.062 76.5938 212.158 77.4561C211.296 78.3184 210.187 79.0371 208.832 79.6119C207.518 80.1458 205.978 80.5359 204.213 80.7823V81.583C206.101 81.8294 207.641 82.3016 208.832 82.9997C210.064 83.6978 211.05 84.6628 211.789 85.8947C212.528 87.1266 213.164 88.7075 213.698 90.6375L216.162 99.1993H207.6L205.691 91.3151C205.321 89.6725 204.746 88.3585 203.966 87.373C203.227 86.3874 202.283 85.6894 201.133 85.2787C199.983 84.8681 198.587 84.6628 196.944 84.6628H189.922V99.1993H182.161ZM189.922 78.688H197.314C200.394 78.688 202.734 78.1131 204.336 76.9634C205.978 75.8136 206.8 74.0478 206.8 71.6662C206.8 69.2845 206.019 67.5187 204.459 66.369C202.94 65.2192 200.599 64.6443 197.437 64.6443H189.922V78.688Z" fill="currentColor"/>
+        <path d="M223.365 99.1993V58.5464H239.072C241.207 58.5464 243.158 58.7311 244.924 59.1007C246.73 59.4292 248.311 59.922 249.667 60.579C251.063 61.236 252.233 62.0573 253.177 63.0428C254.122 63.9873 254.841 65.096 255.333 66.369C255.826 67.6009 256.072 68.9765 256.072 70.4958C256.072 71.9331 255.847 73.2471 255.395 74.4379C254.943 75.5877 254.266 76.5938 253.362 77.4561C252.5 78.3184 251.391 79.0371 250.036 79.6119C248.722 80.1458 247.182 80.5359 245.416 80.7823V81.583C247.305 81.8294 248.845 82.3016 250.036 82.9997C251.268 83.6978 252.254 84.6628 252.993 85.8947C253.732 87.1266 254.368 88.7075 254.902 90.6375L257.366 99.1993H248.804L246.895 91.3151C246.525 89.6725 245.95 88.3585 245.17 87.373C244.431 86.3874 243.486 85.6894 242.337 85.2787C241.187 84.8681 239.791 84.6628 238.148 84.6628H231.126V99.1993H223.365ZM231.126 78.688H238.518C241.598 78.688 243.938 78.1131 245.54 76.9634C247.182 75.8136 248.003 74.0478 248.003 71.6662C248.003 69.2845 247.223 67.5187 245.663 66.369C244.143 65.2192 241.803 64.6443 238.641 64.6443H231.126V78.688Z" fill="currentColor"/>
+        <path d="M281.816 100C278.859 100 276.231 99.5278 273.932 98.5833C271.632 97.6388 269.661 96.2837 268.019 94.518C266.417 92.7112 265.185 90.5143 264.323 87.9273C263.461 85.3403 263.029 82.3837 263.029 79.0576C263.029 74.2532 263.851 70.2905 265.493 67.1697C267.136 64.0078 269.394 61.6466 272.269 60.0862C275.143 58.5258 278.408 57.7456 282.062 57.7456C284.896 57.7456 287.462 58.2178 289.762 59.1623C292.061 60.0657 294.012 61.4208 295.613 63.2276C297.256 64.9933 298.529 67.2108 299.432 69.8799C300.336 72.508 300.787 75.5261 300.787 78.9344C300.787 82.3427 300.336 85.3608 299.432 87.9889C298.57 90.5759 297.317 92.7728 295.675 94.5796C294.032 96.3453 292.041 97.7004 289.7 98.6449C287.401 99.5483 284.772 100 281.816 100ZM282.001 93.7173C284.341 93.7173 286.292 93.1629 287.852 92.0542C289.454 90.9044 290.665 89.2619 291.486 87.1266C292.349 84.9913 292.78 82.3837 292.78 79.304C292.78 76.1421 292.349 73.4319 291.486 71.1734C290.624 68.9149 289.372 67.2108 287.729 66.061C286.128 64.8701 284.157 64.2747 281.816 64.2747C279.598 64.2747 277.669 64.8496 276.026 65.9994C274.424 67.1081 273.193 68.7712 272.33 70.9886C271.468 73.165 271.037 75.8341 271.037 78.996C271.037 81.3777 271.283 83.4925 271.776 85.3403C272.269 87.1471 272.967 88.6665 273.87 89.8984C274.815 91.1303 275.964 92.0747 277.319 92.7318C278.716 93.3888 280.276 93.7173 282.001 93.7173Z" fill="currentColor"/>
+        <path d="M314.403 99.1993L304.918 58.5464H313.356L320.132 92.4238H320.748L328.324 58.5464H338.364L345.878 92.4238H346.556L353.393 58.5464H361.462L351.792 99.1993H340.828L333.498 65.3218H332.943L325.614 99.1993H314.403Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <header class="hero">
+      <h1 class="title"><span class="count" id="sft-result-count">0</span> offene Stellen</h1>
+      <p class="sub">Hier findest du alle offenen Stellen unserer Mitgliedsunternehmen. Vielleicht ist dein nächster Job mit Sinn dabei?</p>
+    </header>
+
+    <div class="filterbar">
+      <input id="sft-q" class="search" type="text" placeholder="Jobtitel, Ort, Team suchen…" autocomplete="off">
+      <div class="filter-row"><span class="label">Startup</span><div class="scrollrow" id="sft-company-filters"></div></div>
+      <div class="filter-row"><span class="label">Ort</span><div class="scrollrow" id="sft-location-filters"></div></div>
+      <div class="filter-row"><span class="label">Art</span><div class="scrollrow" id="sft-type-filters"></div></div>
+    </div>
+
+    <main>
+      <div class="results" id="sft-results"></div>
+
+      <div class="roster">
+        <h2>Übersicht</h2>
+        <div class="roster-grid" id="sft-roster"></div>
+      </div>
+
+      <footer class="sft-foot">
+        <p>
+          Alle offenen Stellen unserer Inner-Circle-Mitgliedsunternehmen, automatisch t&auml;glich aktualisiert.
+        </p>
+        <p class="disclaimer">
+          Wir übernehmen keine Haftung für die hier angezeigten Stellen &ndash; weder auf (rechtliche) Korrektheit
+          noch Vollständigkeit.
+        </p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(async function () {
+  const JOBS_URL = "https://raw.githubusercontent.com/sft2020/job-platform/main/data/public/jobs.json";
+
+  const EMPLOYMENT_LABELS = {
+    permanent: "Festanstellung", fulltime_permanent: "Festanstellung", vollzeit: "Festanstellung",
+    intern: "Praktikum/Werkstudent", internship: "Praktikum/Werkstudent", working_student: "Praktikum/Werkstudent",
+    "praktikum / werkstudent": "Praktikum/Werkstudent",
+    temporary: "Befristet", part_time: "Teilzeit", "": "Sonstige"
+  };
+  const ROSTER = [
+    { slug: "happybrush", name: "happybrush" }, { slug: "junglueck", name: "Junglück" },
+    { slug: "vetain", name: "Vetain" }, { slug: "got-bag", name: "got bag" },
+    { slug: "the-female-company", name: "The Female Company" }, { slug: "everdrop", name: "everdrop" },
+    { slug: "djoon", name: "djoon" }, { slug: "wiwin", name: "WIWIN" }, { slug: "vidar", name: "VIDAR" }
+  ];
+
+  let jobs = [];
+  try {
+    const res = await fetch(JOBS_URL, { cache: "no-store" });
+    const data = await res.json();
+    jobs = data.jobs || [];
+  } catch (e) {
+    document.getElementById("sft-results").innerHTML = '<div class="empty">Stellen konnten gerade nicht geladen werden.</div>';
+    return;
+  }
+
+  const state = { q: "", company: "all", location: "all", type: "all" };
+
+  function employmentLabel(code) {
+    return EMPLOYMENT_LABELS[(code || "").toLowerCase()] || code || "Sonstige";
+  }
+
+  // A job can match several location facets at once (e.g. a hybrid role based in
+  // München matches both "München" and "Hybrid" - they are not mutually exclusive).
+  function jobLocationFacets(job) {
+    const facets = [];
+    const city = job.location ? job.location.split(",")[0].trim() : "";
+    if (city) facets.push(city);
+    if (job.workMode === "Remote" || job.workMode === "Hybrid") facets.push(job.workMode);
+    return facets.length ? facets : ["Unbekannt"];
+  }
+
+  function renderChipGroup(containerId, stateKey, allLabel, entries) {
+    const chip = (value, label, count) => `
+      <button class="chip" data-value="${value}" aria-pressed="${state[stateKey] === value}">
+        ${label}<span class="n">${count}</span>
+      </button>`;
+    const el = document.getElementById(containerId);
+    el.innerHTML = chip("all", allLabel, jobs.length) + entries.map(([v, l, c]) => chip(v, l, c)).join("");
+    el.querySelectorAll(".chip").forEach((btn) =>
+      btn.addEventListener("click", () => { state[stateKey] = btn.dataset.value; update(); })
+    );
+  }
+
+  function renderFilters() {
+    const byCompany = new Map();
+    const byLocation = new Map();
+    const byType = new Map();
+    for (const j of jobs) {
+      byCompany.set(j.companySlug, (byCompany.get(j.companySlug) || 0) + 1);
+      for (const loc of jobLocationFacets(j)) byLocation.set(loc, (byLocation.get(loc) || 0) + 1);
+      const type = employmentLabel(j.employmentType);
+      byType.set(type, (byType.get(type) || 0) + 1);
+    }
+
+    renderChipGroup("sft-company-filters", "company", "Alle", ROSTER.map((c) => [c.slug, c.name, byCompany.get(c.slug) || 0]));
+    renderChipGroup("sft-location-filters", "location", "Alle", [...byLocation.entries()].sort((a, b) => b[1] - a[1]).map(([loc, n]) => [loc, loc, n]));
+    renderChipGroup("sft-type-filters", "type", "Alle", [...byType.entries()].sort((a, b) => b[1] - a[1]).map(([type, n]) => [type, type, n]));
+  }
+
+  function renderRoster() {
+    const counts = new Map();
+    for (const j of jobs) counts.set(j.companySlug, (counts.get(j.companySlug) || 0) + 1);
+    document.getElementById("sft-roster").innerHTML = ROSTER.map((c) => {
+      const n = counts.get(c.slug) || 0;
+      return `<div class="roster-item"><b>${c.name}</b><span>${n > 0 ? n + " offen" : "keine offenen Stellen"}</span></div>`;
+    }).join("");
+  }
+
+  function plainText(html) {
+    return (html || "").replace(/<[^>]+>/g, " ");
+  }
+
+  function searchHaystack(job) {
+    return [
+      job.title, job.companyName, job.location, job.department, job.workMode,
+      employmentLabel(job.employmentType), plainText(job.description),
+    ].join(" ").toLowerCase();
+  }
+
+  function matches(job) {
+    if (state.company !== "all" && job.companySlug !== state.company) return false;
+    if (state.location !== "all" && !jobLocationFacets(job).includes(state.location)) return false;
+    if (state.type !== "all" && employmentLabel(job.employmentType) !== state.type) return false;
+    if (state.q && !searchHaystack(job).includes(state.q.toLowerCase())) return false;
+    return true;
+  }
+
+  const CARD_VARIANTS = ["is-mint", "is-orange", "is-rosa", "", "is-apple", "is-dark"];
+
+  function card(job, i) {
+    const detailId = `sft-d${i}`;
+    const variant = CARD_VARIANTS[i % CARD_VARIANTS.length];
+    return `
+      <article class="card ${variant}">
+        <div class="company">${job.companyName}</div>
+        <h3>${job.title}</h3>
+        <div class="tagrow">
+          ${jobLocationFacets(job).filter((f) => f !== "Unbekannt").map((f) => `<span class="tag">${f}</span>`).join("")}
+          ${job.department ? `<span class="tag">${job.department}</span>` : ""}
+          <span class="tag is-type">${employmentLabel(job.employmentType)}</span>
+        </div>
+        <div class="card-foot">
+          <button class="detail-toggle" data-target="${detailId}" aria-expanded="false">Beschreibung anzeigen</button>
+          <a class="apply" href="${job.applyUrl}" target="_blank" rel="noopener">Zur Stelle →</a>
+        </div>
+        <div class="description" id="${detailId}" hidden>${job.description || "<em>Keine Beschreibung verfügbar.</em>"}</div>
+      </article>`;
+  }
+
+  function update() {
+    renderFilters();
+    const filtered = jobs.filter(matches);
+    document.getElementById("sft-result-count").textContent = filtered.length;
+    const el = document.getElementById("sft-results");
+    el.innerHTML = filtered.length
+      ? filtered.map(card).join("")
+      : '<div class="empty">Aktuell ist kein offener Job zu finden.</div>';
+
+    el.querySelectorAll(".detail-toggle").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        const open = !target.hidden;
+        target.hidden = open;
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.textContent = open ? "Beschreibung anzeigen" : "Beschreibung ausblenden";
+      })
+    );
+  }
+
+  document.getElementById("sft-q").addEventListener("input", (e) => { state.q = e.target.value; update(); });
+
+  renderRoster();
+  update();
+})();
+</script>

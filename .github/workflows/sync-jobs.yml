@@ -1,10 +1,13 @@
-name: Sync jobs to Webflow
+name: Sync jobs
 
 on:
   schedule:
     # Once a day at 04:00 UTC
     - cron: "0 4 * * *"
   workflow_dispatch: {}
+
+permissions:
+  contents: write
 
 jobs:
   sync:
@@ -19,6 +22,11 @@ jobs:
       - run: npm ci
 
       - run: npm run sync
-        env:
-          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
-          WEBFLOW_JOBS_COLLECTION_ID: ${{ secrets.WEBFLOW_JOBS_COLLECTION_ID }}
+
+      - name: Commit updated jobs.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/public/jobs.json
+          git diff --staged --quiet || git commit -m "Sync jobs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push

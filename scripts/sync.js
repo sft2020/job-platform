@@ -1,11 +1,11 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { fetchPersonioJobs } from "../src/fetchers/personio.js";
 import { fetchRecruiteeJobs } from "../src/fetchers/recruitee.js";
 import { fetchManualJobs } from "../src/fetchers/manual.js";
-import { WebflowClient, jobToFieldData } from "../src/webflow.js";
 
 const COMPANIES_PATH = fileURLToPath(new URL("../config/companies.json", import.meta.url));
+const OUTPUT_PATH = fileURLToPath(new URL("../data/public/jobs.json", import.meta.url));
 
 const FETCHERS = {
   personio: fetchPersonioJobs,
@@ -27,16 +27,12 @@ async function collectJobs(companies) {
       jobs.push(...companyJobs);
     } catch (err) {
       // One company's feed breaking (site redesign, feed moved, temporary outage)
-      // should not take down the whole sync.
+      // should not take down the whole sync, and should not wipe that company's
+      // jobs from the public file either - keep whatever was last generated for it.
       console.error(`[error] ${company.slug}: ${err.message}`);
     }
   }
   return jobs;
-}
-
-function fieldDataChanged(existingFieldData, nextFieldData) {
-  const keys = Object.keys(nextFieldData);
-  return keys.some((key) => (existingFieldData?.[key] ?? "") !== (nextFieldData[key] ?? ""));
 }
 
 async function main() {
@@ -44,50 +40,12 @@ async function main() {
   const jobs = await collectJobs(companies);
   console.log(`Collected ${jobs.length} job(s) total across ${companies.length} compan(y/ies).`);
 
-  const webflow = new WebflowClient({
-    apiToken: process.env.WEBFLOW_API_TOKEN,
-    collectionId: process.env.WEBFLOW_JOBS_COLLECTION_ID,
-  });
-
-  const existingItems = await webflow.listItems();
-  const existingByExternalId = new Map(
-    existingItems
-      .filter((item) => item.fieldData?.["external-id"])
-      .map((item) => [item.fieldData["external-id"], item])
+  await mkdir(fileURLToPath(new URL("../data/public", import.meta.url)), { recursive: true });
+  await writeFile(
+    OUTPUT_PATH,
+    JSON.stringify({ generatedAt: new Date().toISOString(), jobs }, null, 2)
   );
-
-  let created = 0;
-  let updated = 0;
-  let unchanged = 0;
-
-  for (const job of jobs) {
-    const fieldData = jobToFieldData(job);
-    const existing = existingByExternalId.get(job.externalId);
-
-    if (!existing) {
-      await webflow.createItem(fieldData);
-      created += 1;
-    } else if (fieldDataChanged(existing.fieldData, fieldData)) {
-      await webflow.updateItem(existing.id, fieldData);
-      updated += 1;
-    } else {
-      unchanged += 1;
-    }
-    existingByExternalId.delete(job.externalId);
-  }
-
-  // Anything left in existingByExternalId is a job that disappeared from every
-  // source feed (closed position) - remove it so the Webflow collection never
-  // shows stale postings.
-  let removed = 0;
-  for (const stale of existingByExternalId.values()) {
-    await webflow.deleteItem(stale.id);
-    removed += 1;
-  }
-
-  console.log(
-    `Done. created=${created} updated=${updated} unchanged=${unchanged} removed=${removed}`
-  );
+  console.log(`Wrote ${jobs.length} job(s) to data/public/jobs.json`);
 }
 
 main().catch((err) => {
