@@ -65,18 +65,23 @@
 
     .sft-jobs .results {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;
-      align-items: start;
+      align-items: stretch;
     }
 
+    /* The open description is an absolutely positioned overlay (see below), so it never
+       adds to a card's own content height - every card in a row can safely stretch to
+       match its tallest neighbor without an opened description dragging the whole row
+       (and its siblings) along with it. */
     .sft-jobs .card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: 1.5rem;
-      padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0;
+      position: relative; background: var(--card-bg, var(--surface)); border: 2px solid var(--border);
+      border-radius: 1.5rem; padding: 1.3rem 1.4rem; display: flex; flex-direction: column;
+      gap: 0.7rem; min-width: 0;
     }
-    .sft-jobs .card.is-mint { background: var(--mint); }
-    .sft-jobs .card.is-rosa { background: var(--lachs-light); }
-    .sft-jobs .card.is-apple { background: var(--apple); }
-    .sft-jobs .card.is-orange { background: var(--lachs); }
-    .sft-jobs .card.is-dark { background: var(--green-dark); color: var(--mint); }
+    .sft-jobs .card.is-mint { --card-bg: var(--mint); }
+    .sft-jobs .card.is-rosa { --card-bg: var(--lachs-light); }
+    .sft-jobs .card.is-apple { --card-bg: var(--apple); }
+    .sft-jobs .card.is-orange { --card-bg: var(--lachs); }
+    .sft-jobs .card.is-dark { --card-bg: var(--green-dark); color: var(--mint); }
     .sft-jobs .card.is-dark .company { color: var(--mint); opacity: 0.85; }
     .sft-jobs .card.is-dark .detail-toggle { color: var(--mint); }
     .sft-jobs .card.is-dark .description { color: var(--mint); border-top-color: var(--mint); }
@@ -106,10 +111,17 @@
     .sft-jobs a.apply:hover { background: var(--mint); color: #000; border-color: var(--mint); }
 
     .sft-jobs .description {
-      font-size: 0.9rem; line-height: 1.6; color: var(--ink); border-top: 1px solid var(--border);
-      padding-top: 0.7rem; margin-top: 0.1rem; overflow-wrap: anywhere; min-width: 0;
+      font-size: 0.9rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; min-width: 0;
     }
     .sft-jobs .description, .sft-jobs .description * { background-color: transparent !important; color: inherit !important; }
+    /* Opened description floats below the card instead of pushing its own height, so a
+       long description never forces every card in the same grid row to stretch to match. */
+    .sft-jobs .description:not([hidden]) {
+      position: absolute; top: 100%; left: -2px; right: -2px; z-index: 5;
+      background: var(--card-bg, var(--surface)); border: 2px solid var(--border); border-top: 1px solid var(--border);
+      border-radius: 0 0 1.5rem 1.5rem; padding: 0.9rem 1.4rem 1.3rem;
+      max-height: min(32rem, 70vh); overflow-y: auto; box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+    }
     .sft-jobs .description ul { padding-left: 1.2rem; }
     .sft-jobs .description h3 { font-family: inherit; font-size: 0.92rem; font-weight: 700; margin: 0.8rem 0 0.2rem; }
     .sft-jobs .description h3:first-child { margin-top: 0; }
