@@ -93,10 +93,13 @@
     .sft-jobs .card.is-dark .detail-toggle { color: var(--mint); }
     .sft-jobs .card.is-dark .description { color: var(--mint); }
     /* With the description open, the card's own bottom edge merges into the overlay
-       below it (no border, no rounded corners there) so the two read as one seamless
-       frame instead of two stacked boxes with a visible seam. */
+       below it so the two read as one seamless frame instead of two stacked boxes
+       with a visible seam. The border width itself must stay 2px either way (only
+       its color/radius change) - removing it entirely would shrink the card's own
+       box by 2px, which with align-items:stretch recomputes that whole grid row's
+       height and visibly nudges every card in the row by a pixel or two. */
     .sft-jobs .card:has(.description:not([hidden])) {
-      border-bottom: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+      border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
     }
     .sft-jobs .card.is-dark a.apply { background: var(--mint); color: #000; border-color: var(--mint); }
     .sft-jobs .card .company {
@@ -118,7 +121,7 @@
     .sft-jobs .detail-toggle {
       background: none; border: none; color: var(--ink); font: inherit; font-size: 0.82rem;
       font-weight: 600; cursor: pointer; padding: 0.2rem 0; text-decoration: underline; text-underline-offset: 2px;
-      min-width: 15ch; text-align: left; flex: 0 0 auto;
+      min-width: 13em; text-align: left; flex: 0 0 auto;
     }
     .sft-jobs a.apply {
       background: var(--apply-bg); color: var(--apply-ink); text-decoration: none; text-transform: uppercase;
