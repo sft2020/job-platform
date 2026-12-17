@@ -245,12 +245,9 @@
     document.head.appendChild(style);
   }
 
-  const EMPLOYMENT_LABELS = {
-    permanent: "Festanstellung", fulltime_permanent: "Festanstellung", vollzeit: "Festanstellung",
-    intern: "Praktikum/Werkstudent", internship: "Praktikum/Werkstudent", working_student: "Praktikum/Werkstudent",
-    "praktikum / werkstudent": "Praktikum/Werkstudent",
-    temporary: "Befristet", part_time: "Teilzeit", "": "Sonstige"
-  };
+  // scripts/sync.js already maps every job's employment type onto the final
+  // "Art" value (config/employment-types.json), so only an empty one needs a label.
+  const EMPLOYMENT_LABELS = { "": "Sonstige" };
   // Populated from jobs.json's "roster" field (itself generated from
   // config/companies.json by scripts/sync.js) rather than hardcoded here, so
   // adding/removing a company never requires touching this file - see
@@ -260,6 +257,15 @@
 
   function employmentLabel(code) {
     return EMPLOYMENT_LABELS[(code || "").toLowerCase()] || code || "Sonstige";
+  }
+
+  // The "Art" filter values a job counts under. scripts/sync.js already maps
+  // every job onto Vollzeit / Teilzeit / Vollzeit oder Teilzeit /
+  // Praktikum/Werkstudent*in / Sonstige (config/employment-types.json); a
+  // "Vollzeit oder Teilzeit" job is listed under both Vollzeit and Teilzeit.
+  function employmentFacets(job) {
+    const label = employmentLabel(job.employmentType);
+    return label === "Vollzeit oder Teilzeit" ? ["Vollzeit", "Teilzeit"] : [label];
   }
 
   const DEPARTMENT_ABBREVIATIONS = {
@@ -329,8 +335,7 @@
         const industry = jobIndustry(j);
         byIndustry.set(industry, (byIndustry.get(industry) || 0) + 1);
         for (const loc of jobLocationFacets(j)) byLocation.set(loc, (byLocation.get(loc) || 0) + 1);
-        const type = employmentLabel(j.employmentType);
-        byType.set(type, (byType.get(type) || 0) + 1);
+        for (const type of employmentFacets(j)) byType.set(type, (byType.get(type) || 0) + 1);
         const department = departmentLabel(j.department);
         byDepartment.set(department, (byDepartment.get(department) || 0) + 1);
       }
@@ -381,7 +386,7 @@
       if (state.company !== "all" && job.companySlug !== state.company) return false;
       if (state.industry !== "all" && jobIndustry(job) !== state.industry) return false;
       if (state.location !== "all" && !jobLocationFacets(job).includes(state.location)) return false;
-      if (state.type !== "all" && employmentLabel(job.employmentType) !== state.type) return false;
+      if (state.type !== "all" && !employmentFacets(job).includes(state.type)) return false;
       if (state.department !== "all" && departmentLabel(job.department) !== state.department) return false;
       if (state.q && !searchHaystack(job).includes(state.q.toLowerCase())) return false;
       return true;

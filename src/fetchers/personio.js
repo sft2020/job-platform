@@ -34,6 +34,9 @@ function jobUrl(feedUrl, id) {
  * @param {{slug: string, name: string, feedUrl: string}} company
  * @returns {Promise<Array<object>>} normalized jobs
  */
+// Personio employment types that aren't a regular full-/part-time role.
+const NON_REGULAR_TYPES = new Set(["intern", "working_student", "trainee", "freelance"]);
+
 export async function fetchPersonioJobs(company) {
   const res = await fetch(company.feedUrl);
   if (!res.ok) {
@@ -51,7 +54,13 @@ export async function fetchPersonioJobs(company) {
       title: typeof p.name === "string" ? p.name : String(p.name ?? ""),
       location: p.office ?? "",
       department: p.department ?? "",
-      employmentType: p.employmentType ?? p.schedule ?? "",
+      // The "Art" filter only distinguishes Vollzeit / Teilzeit / Praktikum, so
+      // for regular roles Personio's schedule (full-time, part-time,
+      // full-or-part-time) says more than permanent vs. temporary does.
+      // Mapped onto the final filter value by config/employment-types.json.
+      employmentType: NON_REGULAR_TYPES.has(p.employmentType)
+        ? p.employmentType
+        : p.schedule || p.employmentType || "",
       workMode: "",
       description: descriptionsToHtml(p.jobDescriptions),
       applyUrl: jobUrl(company.feedUrl, p.id),

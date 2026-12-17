@@ -4,7 +4,7 @@ import { fetchPersonioJobs } from "../src/fetchers/personio.js";
 import { fetchRecruiteeJobs } from "../src/fetchers/recruitee.js";
 import { fetchManualJobs } from "../src/fetchers/manual.js";
 import { fetchJoinJobs } from "../src/fetchers/join.js";
-import { loadDepartmentRules, normalizeDepartment } from "../src/departments.js";
+import { loadRules, classify } from "../src/classify.js";
 
 const COMPANIES_PATH = fileURLToPath(new URL("../config/companies.json", import.meta.url));
 const OUTPUT_PATH = fileURLToPath(new URL("../data/public/jobs.json", import.meta.url));
@@ -54,8 +54,11 @@ function warnAboutMissingDescriptions(jobs) {
 
 async function main() {
   const companies = JSON.parse(await readFile(COMPANIES_PATH, "utf-8"));
-  const departmentRules = await loadDepartmentRules();
-  const jobs = (await collectJobs(companies)).map((j) => normalizeDepartment(j, departmentRules));
+  const departmentRules = await loadRules("departments.json");
+  const employmentRules = await loadRules("employment-types.json");
+  const jobs = (await collectJobs(companies)).map((j) =>
+    classify(classify(j, "department", departmentRules), "employmentType", employmentRules)
+  );
   console.log(`Collected ${jobs.length} job(s) total across ${companies.length} compan(y/ies).`);
   const missingCount = warnAboutMissingDescriptions(jobs);
   if (missingCount > 0) {

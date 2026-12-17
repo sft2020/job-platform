@@ -1,0 +1,73 @@
+{
+  "_comment": "Maps every job onto one of the 'Art' filters on the /jobs page (see src/classify.js): Vollzeit, Teilzeit (anything under 40 hours a week), Praktikum/Werkstudent*in, Sonstige. 'Vollzeit oder Teilzeit' is shown as its own tag on the job card but listed under both the Vollzeit and the Teilzeit filter. Step 0: 'byTitleFirst' patterns are checked against the job title first and win over the source value (a title saying 'in Teilzeit' beats a feed saying full-time). Step 0b: 'hours' - a number of weekly hours in the title or source value (e.g. '28 Std./Woche') below 'fullTimeFrom' means Teilzeit. Step 1: the source value is looked up in 'bySource' (case-insensitive) - Personio schedules, Recruitee/join.com codes and the free text used in data/manual-jobs.json. Step 2: 'byTitle' patterns. Step 3: only if nothing fits does the job land in 'Sonstige', with an [unmapped employmentType] warning in the GitHub Actions log. Every target must be one of 'categories'.",
+  "categories": [
+    "Vollzeit",
+    "Teilzeit",
+    "Vollzeit oder Teilzeit",
+    "Praktikum/Werkstudent*in",
+    "Sonstige"
+  ],
+  "fallback": "Sonstige",
+  "byTitleFirst": [
+    {
+      "pattern": "bachelor|masterarbeit|abschlussarbeit|thesis",
+      "value": "Sonstige"
+    },
+    {
+      "pattern": "praktik|werkstudent|working student|\\bintern\\b",
+      "value": "Praktikum/Werkstudent*in"
+    },
+    {
+      "pattern": "voll-?\\s*(/|oder|und|&)\\s*teilzeit|teil-?\\s*(/|oder|und|&)\\s*vollzeit",
+      "value": "Vollzeit oder Teilzeit"
+    },
+    {
+      "pattern": "teilzeit|part[- ]time",
+      "value": "Teilzeit"
+    },
+    {
+      "pattern": "vollzeit|full[- ]time",
+      "value": "Vollzeit"
+    }
+  ],
+  "hours": {
+    "pattern": "(\\d{1,2})\\s*(std|stunden|h\\b)",
+    "fullTimeFrom": 40,
+    "below": "Teilzeit"
+  },
+  "bySource": {
+    "full-time": "Vollzeit",
+    "full_time": "Vollzeit",
+    "fulltime_permanent": "Vollzeit",
+    "fulltime_fixed_term": "Vollzeit",
+    "vollzeit": "Vollzeit",
+    "permanent": "Vollzeit",
+    "temporary": "Vollzeit",
+    "employee": "Vollzeit",
+    "festanstellung": "Vollzeit",
+    "part-time": "Teilzeit",
+    "part_time": "Teilzeit",
+    "parttime_permanent": "Teilzeit",
+    "parttime_fixed_term": "Teilzeit",
+    "teilzeit": "Teilzeit",
+    "full-or-part-time": "Vollzeit oder Teilzeit",
+    "vollzeit oder teilzeit": "Vollzeit oder Teilzeit",
+    "voll- oder teilzeit": "Vollzeit oder Teilzeit",
+    "voll-/teilzeit": "Vollzeit oder Teilzeit",
+    "intern": "Praktikum/Werkstudent*in",
+    "internship": "Praktikum/Werkstudent*in",
+    "working_student": "Praktikum/Werkstudent*in",
+    "praktikum": "Praktikum/Werkstudent*in",
+    "werkstudent": "Praktikum/Werkstudent*in",
+    "praktikum / werkstudent": "Praktikum/Werkstudent*in",
+    "praktikum/werkstudent": "Praktikum/Werkstudent*in",
+    "trainee": "Sonstige",
+    "traineeship": "Sonstige",
+    "apprenticeship": "Sonstige",
+    "ausbildung": "Sonstige",
+    "freelance": "Sonstige",
+    "freelancer": "Sonstige",
+    "freiberuflich": "Sonstige"
+  },
+  "byTitle": []
+}

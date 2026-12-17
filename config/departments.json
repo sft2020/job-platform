@@ -1,5 +1,5 @@
 {
-  "_comment": "Maps every job onto one of a fixed set of 'Bereich' filters on the /jobs page (see src/departments.js). Step 0: 'byTitleFirst' patterns are checked against the job title before anything else and win over the source department (used for 'Initiativbewerbung', which companies file under all kinds of departments). Step 1: the job's own department from its source feed is looked up in 'byDepartment' (case-insensitive). Step 2: if that gives nothing (no department, or one not listed here), the job title is matched against 'byTitle' patterns, top to bottom, first match wins - so put more specific patterns first. Step 3: only if both fail does the job land in 'Sonstige', and the sync prints an [unmapped department] warning in the GitHub Actions log so it can be added here. Every target must be one of 'categories'.",
+  "_comment": "Maps every job onto one of a fixed set of 'Bereich' filters on the /jobs page (see src/departments.js). Step 0: 'byTitleFirst' patterns are checked against the job title before anything else and win over the source department (used for 'Initiativbewerbung', which companies file under all kinds of departments). Step 1: the job's own department from its source feed is looked up in 'bySource' (case-insensitive). Step 2: if that gives nothing (no department, or one not listed here), the job title is matched against 'byTitle' patterns, top to bottom, first match wins - so put more specific patterns first. Step 3: only if both fail does the job land in 'Sonstige', and the sync prints an [unmapped department] warning in the GitHub Actions log so it can be added here. Every target must be one of 'categories'.",
   "categories": [
     "Marketing/Communication",
     "Sales & Account Management",
@@ -15,10 +15,10 @@
   "byTitleFirst": [
     {
       "pattern": "initiativbewerbung",
-      "department": "Initiativbewerbung"
+      "value": "Initiativbewerbung"
     }
   ],
-  "byDepartment": {
+  "bySource": {
     "marketing": "Marketing/Communication",
     "marketing/communication": "Marketing/Communication",
     "marketing & communication": "Marketing/Communication",
@@ -75,31 +75,31 @@
   "byTitle": [
     {
       "pattern": "lager|kommissionier|logistik|supply chain|produktion|lebensmittelherstell|konditor|bäcker|süßwaren|qualit|packaging|verpackung|produktentwick|product (lead|manager|owner)|einkauf|procurement",
-      "department": "Produkt & Supply Chain"
+      "value": "Produkt & Supply Chain"
     },
     {
       "pattern": "customer (care|service|relations|success)|kundenservice|kundenbetreuung",
-      "department": "Customer Care"
+      "value": "Customer Care"
     },
     {
       "pattern": "marketing|influencer|social media|content|seo|performance|paid social|media buyer|google ads|brand|kommunikation|communication|grafik|design|e-mail",
-      "department": "Marketing/Communication"
+      "value": "Marketing/Communication"
     },
     {
       "pattern": "sales|vertrieb|account manag|key account|business development",
-      "department": "Sales & Account Management"
+      "value": "Sales & Account Management"
     },
     {
       "pattern": "people|\\bhr\\b|personal|recruit|talent|teamassist",
-      "department": "HR (People & Culture)"
+      "value": "HR (People & Culture)"
     },
     {
       "pattern": "finance|finanz|buchhalt|accounting|controlling|steuer",
-      "department": "Finance"
+      "value": "Finance"
     },
     {
       "pattern": "\\bit\\b|software|developer|engineer|devops|data",
-      "department": "IT"
+      "value": "IT"
     }
   ]
 }

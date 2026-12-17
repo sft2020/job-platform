@@ -45,7 +45,11 @@ which:
    [`config/departments.json`](config/departments.json) (source department
    first, then job-title keywords; "Sonstige" only if neither fits, with an
    `[unmapped department]` warning in the Actions log; "Initiativbewerbung"
-   entries get their own Bereich) - and writes it to
+   entries get their own Bereich) and every job into one "Art" via
+   [`config/employment-types.json`](config/employment-types.json): Vollzeit,
+   Teilzeit (under 40 h/week), Praktikum/Werkstudent*in or Sonstige - a
+   "Vollzeit oder Teilzeit" job is listed under both filters. Both use
+   [`src/classify.js`](src/classify.js) - and writes it to
    [`data/public/jobs.json`](data/public/jobs.json), which the workflow
    commits back to the repo.
 4. The live `/jobs` page (an Embed block in Webflow, see below) fetches that
