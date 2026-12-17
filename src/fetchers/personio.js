@@ -44,9 +44,6 @@ export async function fetchPersonioJobs(company) {
   const positions = toArray(parsed?.["workzag-jobs"]?.position);
 
   return positions
-    .filter(
-      (p) => p.recruitingCategory !== "Initiativbewerbung" && p.department !== "Initiativbewerbung"
-    )
     .map((p) => ({
       externalId: `personio-${company.slug}-${p.id}`,
       companySlug: company.slug,

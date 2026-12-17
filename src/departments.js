@@ -17,20 +17,25 @@ export async function loadDepartmentRules() {
   const byDepartment = new Map(
     Object.entries(config.byDepartment).map(([raw, target]) => [raw.trim().toLowerCase(), check(target, `byDepartment "${raw}"`)])
   );
-  const byTitle = config.byTitle.map(({ pattern, department }) => ({
-    regex: new RegExp(pattern, "i"),
-    department: check(department, `byTitle "${pattern}"`),
-  }));
-  return { byDepartment, byTitle, fallback: check(config.fallback, "fallback") };
+  const compile = (list, key) =>
+    (list ?? []).map(({ pattern, department }) => ({
+      regex: new RegExp(pattern, "i"),
+      department: check(department, `${key} "${pattern}"`),
+    }));
+  const byTitleFirst = compile(config.byTitleFirst, "byTitleFirst");
+  const byTitle = compile(config.byTitle, "byTitle");
+  return { byDepartment, byTitleFirst, byTitle, fallback: check(config.fallback, "fallback") };
 }
 
 // Returns the job with `department` set to its normalized Bereich and the
 // source feed's original value kept as `departmentRaw`.
 export function normalizeDepartment(job, rules) {
   const raw = (job.department || "").trim();
-  let department = rules.byDepartment.get(raw.toLowerCase());
+  const title = job.title || "";
+  let department = rules.byTitleFirst.find((r) => r.regex.test(title))?.department;
+  if (!department) department = rules.byDepartment.get(raw.toLowerCase());
   if (!department) {
-    department = rules.byTitle.find((r) => r.regex.test(job.title || ""))?.department;
+    department = rules.byTitle.find((r) => r.regex.test(title))?.department;
   }
   if (!department) {
     department = rules.fallback;

@@ -26,8 +26,8 @@ which:
 2. Fetches each company's jobs:
    - **Personio** companies: the company's public `/xml` feed
      (`happybrush`, `junglueck`, `vetain`, `got-bag`, `the-female-company`).
-     "Initiativbewerbung" (unsolicited application) placeholder entries are
-     filtered out — they aren't real open roles.
+     "Initiativbewerbung" (unsolicited application) entries are listed too,
+     under their own Bereich "Initiativbewerbung".
    - **Recruitee** companies: the public `/api/offers/` endpoint (`everdrop`),
      including its `remote`/`hybrid` flags.
    - **join.com** companies: `join.com/companies/{slug}` embeds its job list
@@ -44,8 +44,8 @@ which:
    every job into one fixed set of "Bereich" filters via
    [`config/departments.json`](config/departments.json) (source department
    first, then job-title keywords; "Sonstige" only if neither fits, with an
-   `[unmapped department]` warning in the Actions log) and dropping
-   "Initiativbewerbung" placeholders by title - and writes it to
+   `[unmapped department]` warning in the Actions log; "Initiativbewerbung"
+   entries get their own Bereich) - and writes it to
    [`data/public/jobs.json`](data/public/jobs.json), which the workflow
    commits back to the repo.
 4. The live `/jobs` page (an Embed block in Webflow, see below) fetches that
