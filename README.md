@@ -51,7 +51,12 @@ which:
 respected by the roster check below so these are never re-added even while
 still listed on the site): `hey circle`, `kloster-kitchen` (has a working
 Personio feed - `curameo-ag.jobs.personio.de` - that was found but is
-excluded on request), and `panelretter` (excluded on request).
+excluded on request), `panelretter`, `saendorn` and `Soapi` (all excluded
+on request).
+
+**Added by hand** (marked `"pinned": true` in
+[`config/companies.json`](config/companies.json), so the roster check never
+removes them even though they aren't listed on the site): `STRAYZ`.
 
 Every other listed company is tracked, even ones with no open roles or no
 detectable feed (shown as "manual" with an empty job list until someone
@@ -137,6 +142,9 @@ Beyond syncing each tracked company's jobs daily, a separate weekly workflow
   company.
 - Companies in [`config/excluded.json`](config/excluded.json) are never
   re-added, even while still listed on the site.
+- Companies marked `"pinned": true` in `config/companies.json` are never
+  removed, even though they aren't listed on the site - use this for
+  startups added by hand.
 
 This runs right before the normal job sync in the same workflow, so a
 membership change and its jobs can both go live within the same run. Trigger

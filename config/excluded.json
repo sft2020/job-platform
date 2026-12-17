@@ -13,5 +13,15 @@
     "homepage": "panelretter.de",
     "name": "Panelretter",
     "reason": "Excluded on request."
+  },
+  {
+    "homepage": "saendorn.de",
+    "name": "saendorn",
+    "reason": "Excluded on request."
+  },
+  {
+    "homepage": "thesoapi.com",
+    "name": "Soapi",
+    "reason": "Excluded on request."
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T10:42:50.189Z",
+  "generatedAt": "2026-12-17T21:51:05.219Z",
   "roster": [
     {
       "slug": "adventsome",
@@ -38,7 +38,7 @@
     },
     {
       "slug": "got-bag",
-      "name": "got bag",
+      "name": "GOT BAG",
       "industry": "Fashion"
     },
     {
@@ -82,24 +82,19 @@
       "industry": "Beratung & Impact"
     },
     {
-      "slug": "saendorn",
-      "name": "saendorn",
-      "industry": "Fashion"
-    },
-    {
       "slug": "schokoschatz",
       "name": "SchokoSchatz",
       "industry": "Food"
     },
     {
-      "slug": "soapi",
-      "name": "Soapi",
-      "industry": "Haushalt"
-    },
-    {
       "slug": "startnext",
       "name": "Startnext",
       "industry": "Finance & Investment"
+    },
+    {
+      "slug": "strayz",
+      "name": "STRAYZ",
+      "industry": "Tierbedarf"
     },
     {
       "slug": "the-female-company",
@@ -295,7 +290,7 @@
     {
       "externalId": "personio-got-bag-2925298",
       "companySlug": "got-bag",
-      "companyName": "got bag",
+      "companyName": "GOT BAG",
       "title": "B2B SALES EXPANSIONSMANAGEMENT - NEW MARKETS in Vollzeit ab sofort",
       "location": "Mainz",
       "department": "Sales B2B",
@@ -308,7 +303,7 @@
     {
       "externalId": "personio-got-bag-2670126",
       "companySlug": "got-bag",
-      "companyName": "got bag",
+      "companyName": "GOT BAG",
       "title": "IT INFRASTRUCTURE & COLLABORATION SYSTEMS in Teilzeit ab sofort",
       "location": "Mainz",
       "department": "IT",

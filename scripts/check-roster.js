@@ -7,7 +7,8 @@
 //     auto-detected Personio/Recruitee/join.com feed, or as an empty "manual" entry
 //     if nothing could be detected (see README's "Known limitations")
 // Deliberately excluded companies (config/excluded.json) are never re-added even if
-// still listed on the site.
+// still listed on the site, and companies marked "pinned": true in
+// config/companies.json are never removed even though they aren't listed there.
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -174,7 +175,9 @@ async function main() {
 
   const removed = [];
   const kept = companies.filter((c) => {
-    if (liveHomepages.has(c.homepage)) return true;
+    // "pinned" companies were added by hand and aren't listed on the site, so
+    // their absence from the live roster is expected - keep them.
+    if (c.pinned || liveHomepages.has(c.homepage)) return true;
     removed.push(c);
     return false;
   });

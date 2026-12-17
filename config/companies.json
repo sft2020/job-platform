@@ -51,7 +51,7 @@
   },
   {
     "slug": "got-bag",
-    "name": "got bag",
+    "name": "GOT BAG",
     "homepage": "got-bag.com",
     "industry": "Fashion",
     "type": "personio",
@@ -117,24 +117,10 @@
     "feedUrl": "https://join.com/companies/projectbay"
   },
   {
-    "slug": "saendorn",
-    "name": "saendorn",
-    "homepage": "saendorn.de",
-    "industry": "Fashion",
-    "type": "manual"
-  },
-  {
     "slug": "schokoschatz",
     "name": "SchokoSchatz",
     "homepage": "schokoschatz.com",
     "industry": "Food",
-    "type": "manual"
-  },
-  {
-    "slug": "soapi",
-    "name": "Soapi",
-    "homepage": "thesoapi.com",
-    "industry": "Haushalt",
     "type": "manual"
   },
   {
@@ -143,6 +129,15 @@
     "homepage": "startnext.com",
     "industry": "Finance & Investment",
     "type": "manual"
+  },
+  {
+    "slug": "strayz",
+    "name": "STRAYZ",
+    "homepage": "strayz.de",
+    "industry": "Tierbedarf",
+    "type": "manual",
+    "pinned": true,
+    "_comment": "Added by hand, not listed on /ueber-uns. 'pinned' keeps scripts/check-roster.js from removing it."
   },
   {
     "slug": "the-female-company",
