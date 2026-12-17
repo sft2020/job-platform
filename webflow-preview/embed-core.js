@@ -342,15 +342,19 @@
 
       renderChipGroup("sft-company-filters", "company", "Alle", ROSTER.filter((c) => byCompany.has(c.slug)).map((c) => [c.slug, c.name, byCompany.get(c.slug)]));
       renderChipGroup("sft-industry-filters", "industry", "Alle", [...byIndustry.entries()].sort((a, b) => b[1] - a[1]).map(([industry, n]) => [industry, industry, n]));
-      // Ort, Art and Bereich are listed alphabetically (German collation, so
+      // Ort and Bereich are listed alphabetically (German collation, so
       // umlauts sort naturally and case doesn't matter), except that the
       // catch-all values always come last, in this order.
       const LAST = ["Initiativbewerbung", "Sonstige"];
       const lastRank = (label) => LAST.indexOf(label); // -1 = a normal value
       const alphabetical = (a, b) =>
         lastRank(a[0]) - lastRank(b[0]) || a[0].localeCompare(b[0], "de", { sensitivity: "base" });
+      // Art has a fixed order instead; anything unexpected goes before Sonstige.
+      const TYPE_ORDER = ["Vollzeit", "Teilzeit", "Praktikum/Werkstudent*in", "Sonstige"];
+      const typeRank = (label) => (TYPE_ORDER.includes(label) ? TYPE_ORDER.indexOf(label) : TYPE_ORDER.length - 1.5);
+      const typeOrder = (a, b) => typeRank(a[0]) - typeRank(b[0]) || alphabetical(a, b);
       renderChipGroup("sft-location-filters", "location", "Alle", [...byLocation.entries()].sort(alphabetical).map(([loc, n]) => [loc, loc, n]));
-      renderChipGroup("sft-type-filters", "type", "Alle", [...byType.entries()].sort(alphabetical).map(([type, n]) => [type, type, n]));
+      renderChipGroup("sft-type-filters", "type", "Alle", [...byType.entries()].sort(typeOrder).map(([type, n]) => [type, type, n]));
       renderChipGroup("sft-department-filters", "department", "Alle", [...byDepartment.entries()].sort(alphabetical).map(([department, n]) => [department, department, n]));
     }
 
