@@ -40,7 +40,12 @@ which:
      API found for these (see "Keeping the member roster itself in sync"
      and "Known limitations" below for how they get added this way and
      what that means).
-3. Normalizes all of the above into one common shape and writes it to
+3. Normalizes all of the above into one common shape - including sorting
+   every job into one fixed set of "Bereich" filters via
+   [`config/departments.json`](config/departments.json) (source department
+   first, then job-title keywords; "Sonstige" only if neither fits, with an
+   `[unmapped department]` warning in the Actions log) and dropping
+   "Initiativbewerbung" placeholders by title - and writes it to
    [`data/public/jobs.json`](data/public/jobs.json), which the workflow
    commits back to the repo.
 4. The live `/jobs` page (an Embed block in Webflow, see below) fetches that
